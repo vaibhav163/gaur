@@ -27,7 +27,7 @@ const inLoc = (needle) =>
   PROJECTS.filter((p) => (p.location || "").toLowerCase().includes(needle)).length;
 
 // Area buckets are computed from the data's own city + location fields
-// so the cards always sum to the real project total (49):
+// so the cards always sum to the real project total (50):
 // Noida 1 · Greater Noida West 11 · Yamuna Expressway 15 ·
 // Greater Noida 3 · Ghaziabad 19.
 const isWest = (p) => {

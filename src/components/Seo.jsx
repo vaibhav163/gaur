@@ -49,11 +49,11 @@ export default function Seo({ title, description, path = "", image, jsonLd }) {
 export const PAGE_SEO = {
   home: {
     t: "Gaurs Group Projects in Noida, Greater Noida & Ghaziabad | ",
-    d: "Explore 49 Gaurs Group projects — Gaur NYC Residences, Gaur Alaris, Gaur Chrysalis, Legacy by Gaurs, Aspire Leisure Park, Gaur City and more across Noida, Greater Noida and Ghaziabad. Call +91 87997 56026.",
+    d: "Explore 50 Gaurs Group projects — Gaur NYC Residences, Gaur Alaris, Gaur Chrysalis, Legacy by Gaurs, Aspire Leisure Park, Gaur City and more across Noida, Greater Noida and Ghaziabad. Call +91 87997 56026.",
   },
   projects: {
     t: "All Gaurs Group Projects — Noida, Greater Noida & Ghaziabad",
-    d: "Browse all 49 Gaurs Group (Gaursons India) projects: residences, integrated townships, commercial spaces and retail across Noida, Greater Noida and Ghaziabad. Prices, galleries and RERA details. Call +91 87997 56026.",
+    d: "Browse all 50 Gaurs Group (Gaursons India) projects: residences, integrated townships, commercial spaces and retail across Noida, Greater Noida and Ghaziabad. Prices, galleries and RERA details. Call +91 87997 56026.",
   },
   about: {
     t: "About Gaurs Group | Gaursons India — Channel Partner",

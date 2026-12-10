@@ -15,6 +15,7 @@ export const GRAPHIC_HERO_SLUGS = new Set([
   "7th-parkview",
   "gaur-aero-mall",
   "gaur-chrysalis",
+  "gaurs-sector-150-noida",
   "gaur-city",
   "gaur-city-arcade",
   "gaur-city-center",

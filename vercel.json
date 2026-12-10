@@ -526,6 +526,21 @@
       "permanent": true
     },
     {
+      "source": "/projects-in-noida/gaurs-sector-150-noida/index.html",
+      "destination": "/projects/gaurs-sector-150-noida",
+      "permanent": true
+    },
+    {
+      "source": "/projects-in-noida/gaurs-sector-150-noida",
+      "destination": "/projects/gaurs-sector-150-noida",
+      "permanent": true
+    },
+    {
+      "source": "/gaurs-sector-150-noida/index.html",
+      "destination": "/projects/gaurs-sector-150-noida",
+      "permanent": true
+    },
+    {
       "source": "/projects-in-ghaziabad/gaur-global-village/index.html",
       "destination": "/projects/gaur-global-village",
       "permanent": true

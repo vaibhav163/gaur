@@ -12,7 +12,7 @@ const namesAndPlaces = (list) =>
   list.map((p) => p.name + " (" + p.location + ")").join("; ");
 
 const NEW_LAUNCH_RULE =
-  "On this site a project counts as a new launch only when it is still ongoing and its UP RERA registration number carries a registration date in 2025 or later — older registrations carry no date in the published number, so they are never labelled a launch on a guess.";
+  "On this site a project counts as a new launch only when it is still ongoing and either its UP RERA registration number carries a registration date in 2025 or later, or the developer officially lists it as an upcoming launch whose RERA registration is still \"Coming Soon\" — older registrations carry no date in the published number, so they are never labelled a launch on a guess.";
 
 export const LANDINGS = [
   {
@@ -42,13 +42,23 @@ export const LANDINGS = [
     h1: "Gaurs New Launch Projects in Noida",
     title: "Gaurs New Launch Projects in Noida — Latest Gaurs Launches",
     description:
-      "New Gaurs Group launches in Noida — see which Gaurs projects in Noida are newly launched, and the newest Gaurs launches nearby. Call +91 87997 56026.",
+      "New Gaurs Group launches in Noida — Gaurs Sector 150 Noida, an upcoming 3, 4 & 5 BHK residential project near the Noida-Greater Noida Expressway. RERA: Coming Soon. Call +91 87997 56026.",
     filter: (p) => p.city === "noida" && isNewLaunch(p),
-    intro: () => [
-      "Gaurs Group has one project in Noida — Gaur Grandeur in Sector-119 — and it is a delivered project, so there are no new Gaurs launches in Noida itself right now.",
-      NEW_LAUNCH_RULE +
-        " The newest Gaurs launches are instead on the Yamuna Expressway in Greater Noida; they are listed below so you can compare them without leaving this page.",
-    ],
+    intro: (list) =>
+      list.length
+        ? [
+            "Gaurs Group's new launch in Noida is " +
+              namesAndPlaces(list) +
+              " — an upcoming residential development offering 3, 4 & 5 BHK apartments, with RERA registration still published as \"Coming Soon\" and the price available on request.",
+            NEW_LAUNCH_RULE +
+              " The group's other Noida project, Gaur Grandeur in Sector-119, is a delivered project.",
+            "Prices for new launches are shared on enquiry — call us or send the callback form and our desk will share the current price list, payment plan and availability for the project you pick.",
+          ]
+        : [
+            "Gaurs Group has one project in Noida — Gaur Grandeur in Sector-119 — and it is a delivered project, so there are no new Gaurs launches in Noida itself right now.",
+            NEW_LAUNCH_RULE +
+              " The newest Gaurs launches are instead on the Yamuna Expressway in Greater Noida; they are listed below so you can compare them without leaving this page.",
+          ],
     suggestHeading: "New Gaurs launches nearby — Yamuna Expressway, Greater Noida",
     suggest: (p) => isNewLaunch(p),
   },
@@ -77,12 +87,20 @@ export const LANDINGS = [
     h1: "3 BHK Flats in Noida",
     title: "3 BHK Flats in Noida — Gaurs Group Projects | Channel Partner",
     description:
-      "Looking for a 3 BHK flat in Noida by Gaurs Group? See the current Gaurs position in Noida and 3 BHK Gaurs options nearby in Greater Noida West. Call +91 87997 56026.",
+      "Looking for a 3 BHK flat in Noida by Gaurs Group? Gaurs Sector 150 Noida is an upcoming 3, 4 & 5 BHK residential project near the Noida-Greater Noida Expressway. Call +91 87997 56026.",
     filter: (p) => locationBucket(p) === "Noida" && bhksOf(p).has(3),
-    intro: () => [
-      "No Gaurs Group project in Noida currently lists a 3 BHK configuration. The group's only Noida project — Gaur Grandeur in Sector-119 — is delivered, and its published project data does not specify flat configurations.",
-      "If a 3 BHK by Gaurs Group is what you need, the current choice is in Greater Noida West (Gaur City and Techzone-4), a short drive from Noida — those projects are listed below, clearly labelled with their real locations.",
-    ],
+    intro: (list) =>
+      list.length
+        ? [
+            "The Gaurs Group project in Noida that lists a 3 BHK configuration is " +
+              namesAndPlaces(list) +
+              " — an upcoming residential development offering 3, 4 & 5 BHK apartments, with RERA registration still published as \"Coming Soon\" and the price available on request.",
+            "The group's other Noida project — Gaur Grandeur in Sector-119 — is delivered, and its published project data does not specify flat configurations. For ready 3 BHK options by Gaurs Group near Noida, Greater Noida West (Gaur City and Techzone-4) is a short drive away.",
+          ]
+        : [
+            "No Gaurs Group project in Noida currently lists a 3 BHK configuration. The group's only Noida project — Gaur Grandeur in Sector-119 — is delivered, and its published project data does not specify flat configurations.",
+            "If a 3 BHK by Gaurs Group is what you need, the current choice is in Greater Noida West (Gaur City and Techzone-4), a short drive from Noida — those projects are listed below, clearly labelled with their real locations.",
+          ],
     suggestHeading: "3 BHK Gaurs projects nearby — Greater Noida West",
     suggest: (p) => locationBucket(p) === "Greater Noida West" && bhksOf(p).has(3),
   },
@@ -92,12 +110,20 @@ export const LANDINGS = [
     h1: "4 BHK Flats in Noida",
     title: "4 BHK Flats in Noida — Gaurs Group Projects | Channel Partner",
     description:
-      "Looking for a 4 BHK flat in Noida by Gaurs Group? See the current Gaurs position in Noida and 4 BHK Gaurs options nearby in Greater Noida. Call +91 87997 56026.",
+      "Looking for a 4 BHK flat in Noida by Gaurs Group? Gaurs Sector 150 Noida is an upcoming 3, 4 & 5 BHK residential project near the Noida-Greater Noida Expressway. Call +91 87997 56026.",
     filter: (p) => locationBucket(p) === "Noida" && bhksOf(p).has(4),
-    intro: () => [
-      "No Gaurs Group project in Noida currently lists a 4 BHK configuration. The group's only Noida project — Gaur Grandeur in Sector-119 — is delivered, and its published project data does not specify flat configurations.",
-      "For a 4 BHK by Gaurs Group, the current options are in Greater Noida and Greater Noida West — including the Aspire projects in Techzone-4 and Legacy by Gaurs near Pari Chowk — listed below with their real locations.",
-    ],
+    intro: (list) =>
+      list.length
+        ? [
+            "The Gaurs Group project in Noida that lists a 4 BHK configuration is " +
+              namesAndPlaces(list) +
+              " — an upcoming residential development offering 3, 4 & 5 BHK apartments, with RERA registration still published as \"Coming Soon\" and the price available on request.",
+            "The group's other Noida project — Gaur Grandeur in Sector-119 — is delivered, and its published project data does not specify flat configurations. For ready 4 BHK options by Gaurs Group near Noida, Greater Noida and Greater Noida West — including the Aspire projects in Techzone-4 and Legacy by Gaurs near Pari Chowk — are a short drive away.",
+          ]
+        : [
+            "No Gaurs Group project in Noida currently lists a 4 BHK configuration. The group's only Noida project — Gaur Grandeur in Sector-119 — is delivered, and its published project data does not specify flat configurations.",
+            "For a 4 BHK by Gaurs Group, the current options are in Greater Noida and Greater Noida West — including the Aspire projects in Techzone-4 and Legacy by Gaurs near Pari Chowk — listed below with their real locations.",
+          ],
     suggestHeading: "4 BHK Gaurs projects nearby — Greater Noida & Greater Noida West",
     suggest: (p) =>
       (locationBucket(p) === "Greater Noida West" || locationBucket(p) === "Greater Noida") && bhksOf(p).has(4),
@@ -108,7 +134,7 @@ export const LANDINGS = [
     h1: "Residential Projects in Noida",
     title: "Residential Projects in Noida — Gaurs Group | Channel Partner",
     description:
-      "Gaurs Group residential projects in Noida — Gaur Grandeur, Sector-119, with status and project details. Call +91 87997 56026 for availability and prices.",
+      "Gaurs Group residential projects in Noida — Gaur Grandeur (Sector-119) and the upcoming Gaurs Sector 150 Noida, with status and project details. Call +91 87997 56026 for availability and prices.",
     filter: (p) => locationBucket(p) === "Noida" && typeGroupsOf(p).includes("Residential"),
     intro: (list) => [
       "Gaurs Group has " +
@@ -118,7 +144,7 @@ export const LANDINGS = [
         " in Noida: " +
         namesAndPlaces(list) +
         ".",
-      "Gaur Grandeur is a delivered residential project, so homes here come up through resale and ready inventory rather than a launch — tell us your budget and configuration and our desk will confirm what is actually available.",
+      "Gaur Grandeur is a delivered residential project, so homes there come up through resale and ready inventory rather than a launch. Gaurs Sector 150 Noida is an upcoming 3, 4 & 5 BHK development with RERA registration still published as \"Coming Soon\" and prices on request — tell us your budget and configuration and our desk will confirm what is actually available.",
       "For a wider choice of Gaurs homes near Noida, the group's ongoing residential projects in Greater Noida West and on the Yamuna Expressway are one click away from the links below.",
     ],
   },

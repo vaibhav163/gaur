@@ -8,7 +8,7 @@
 // Noida / Ghaziabad; the Greater Noida West and Yamuna Expressway buckets
 // are split out of the `location` string — the same derivation the
 // homepage area cards use, so the buckets sum to the real total:
-// Noida 1 · Greater Noida 3 · Greater Noida West 11 ·
+// Noida 2 · Greater Noida 3 · Greater Noida West 11 ·
 // Yamuna Expressway 15 · Ghaziabad 19.
 export const LOCATION_BUCKETS = [
   "Noida",
@@ -45,13 +45,18 @@ export function reraYear(p) {
 }
 
 // "New Launch" rule (stated openly, applied uniformly): a project counts
-// as a new launch when it is still Ongoing AND its UP RERA registration
-// date — where the published RERA number carries one — falls in 2025 or
-// later. Projects whose RERA number carries no date are never labelled
-// new launch on a guess.
+// as a new launch when it is still Ongoing AND either its UP RERA
+// registration date — where the published RERA number carries one —
+// falls in 2025 or later, or the developer officially lists it as an
+// upcoming launch whose RERA registration is still "Coming Soon"
+// (flagged `upcoming: true` in the data, sourced from the official
+// project page — currently only Gaurs Sector 150 Noida). Older projects
+// whose RERA number carries no date are never labelled new launch on a
+// guess.
 export const NEW_LAUNCH_MIN_RERA_YEAR = 2025;
 
 export function isNewLaunch(p) {
+  if (p.upcoming) return true;
   const y = reraYear(p);
   return p.status === "Ongoing" && y !== null && y >= NEW_LAUNCH_MIN_RERA_YEAR;
 }
