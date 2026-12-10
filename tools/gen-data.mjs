@@ -42,10 +42,21 @@ export function waLink(text) {
 fs.writeFileSync(path.join(ROOT, "src/data/projects.js"), dataJs);
 
 // ---------- sitemap ----------
+// SEO landing pages (defined in src/lib/landings.js — keep in sync).
+const LANDING_SLUGS = [
+  "new-launch-projects-in-greater-noida",
+  "new-launch-projects-in-noida",
+  "new-launch-projects-in-yamuna-expressway",
+  "3bhk-flats-in-noida",
+  "4bhk-flats-in-noida",
+  "residential-projects-in-noida",
+  "commercial-projects",
+];
 const urls = [
   { loc: BASE + "/", priority: "1.0" },
   { loc: BASE + "/projects", priority: "0.9" },
   ...CITIES.map((c) => ({ loc: `${BASE}/projects-in-${c}`, priority: "0.8" })),
+  ...LANDING_SLUGS.map((s) => ({ loc: `${BASE}/${s}`, priority: "0.8" })),
   { loc: BASE + "/about", priority: "0.6" },
   { loc: BASE + "/contact", priority: "0.6" },
   ...projects.map((p) => ({ loc: `${BASE}/projects/${p.slug}`, priority: "0.7" })),

@@ -8,10 +8,12 @@ import { ToastProvider } from "./components/Toast.jsx";
 import { CITIES } from "./config.js";
 import { projectBySlug } from "./data/projects.js";
 import { startPhotoSafety } from "./lib/photoSafety.js";
+import { LANDINGS } from "./lib/landings.js";
 import About from "./pages/About.jsx";
 import CityPage from "./pages/CityPage.jsx";
 import Contact from "./pages/Contact.jsx";
 import Home from "./pages/Home.jsx";
+import LandingPage from "./pages/LandingPage.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
 import Projects from "./pages/Projects.jsx";
@@ -70,6 +72,9 @@ export default function App() {
                 path={"/projects-in-" + c.slug}
                 element={<CityPage citySlug={c.slug} />}
               />
+            ))}
+            {LANDINGS.map((l) => (
+              <Route key={l.slug} path={"/" + l.slug} element={<LandingPage slug={l.slug} />} />
             ))}
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />

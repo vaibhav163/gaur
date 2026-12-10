@@ -30,6 +30,20 @@ const PLACEHOLDER_SLUGS = new Set(["16th-parkview-independent-floor", "32nd-park
 export default function LeadPopup() {
   const { pathname } = useLocation();
   const toast = useToast();
+  // Mobile (≤860px) gets the compact popup: photo header, project name,
+  // name + mobile only (plus consent and Submit). Email, message and the
+  // project dropdown stay desktop-only; the project itself still comes
+  // from the page / programmatic opener exactly as on desktop.
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 860px)").matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 860px)");
+    const onChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -102,7 +116,8 @@ export default function LeadPopup() {
     const errs = {};
     if (!validName(name)) errs.name = "Please enter your name.";
     if (!validPhone(phone)) errs.phone = "Enter a valid 10-digit mobile number.";
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errs.email = "Enter a valid email address.";
+    if (!isMobile && email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      errs.email = "Enter a valid email address.";
     if (!consent) errs.consent = "Please tick the consent box so we can contact you.";
     setErrors(errs);
     if (Object.keys(errs).length) {
@@ -145,7 +160,7 @@ export default function LeadPopup() {
 
   return (
     <div className="leadpop-overlay" onClick={() => setOpen(false)} role="presentation">
-      <div className="leadpop-wrap leadpop-v2">
+      <div className={"leadpop-wrap leadpop-v2" + (isMobile ? " leadpop-compact" : "")}>
         <button type="button" className="leadpop-close" aria-label="Close popup" onClick={() => setOpen(false)}>
           ×
         </button>
@@ -199,17 +214,19 @@ export default function LeadPopup() {
                   ? "Tell us where to reach you — the brochure download opens right after."
                   : "Find your dream home today with our expert assistance."}
           </p>
-          <label>
-            Project of Interest
-            <select name="project" value={project} onChange={(e) => setProject(e.target.value)}>
-              {PROJECTS.map((p) => (
-                <option key={p.slug} value={p.slug}>
-                  {p.name} — {p.location}
-                </option>
-              ))}
-              <option value="general">General enquiry — help me choose</option>
-            </select>
-          </label>
+          {!isMobile && (
+            <label>
+              Project of Interest
+              <select name="project" value={project} onChange={(e) => setProject(e.target.value)}>
+                {PROJECTS.map((p) => (
+                  <option key={p.slug} value={p.slug}>
+                    {p.name} — {p.location}
+                  </option>
+                ))}
+                <option value="general">General enquiry — help me choose</option>
+              </select>
+            </label>
+          )}
           <div className="leadpop-grid">
             <label>
               Your Name
@@ -249,33 +266,37 @@ export default function LeadPopup() {
                 </span>
               )}
             </label>
-            <label>
-              Your Email Address
-              <input
-                type="email"
-                name="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-                value={email}
-                aria-invalid={String(!!errors.email)}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-              {errors.email && (
-                <span className="field-err" data-err="email">
-                  {errors.email}
-                </span>
-              )}
-            </label>
-            <label>
-              Message
-              <input
-                type="text"
-                name="message"
-                placeholder="I am interested in…"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-              />
-            </label>
+            {!isMobile && (
+              <label>
+                Your Email Address
+                <input
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  aria-invalid={String(!!errors.email)}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+                {errors.email && (
+                  <span className="field-err" data-err="email">
+                    {errors.email}
+                  </span>
+                )}
+              </label>
+            )}
+            {!isMobile && (
+              <label>
+                Message
+                <input
+                  type="text"
+                  name="message"
+                  placeholder="I am interested in…"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                />
+              </label>
+            )}
           </div>
           <label className="leadpop-consent">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />

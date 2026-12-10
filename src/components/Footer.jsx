@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { CITIES, SITE } from "../config.js";
 import { PROJECTS, waLink } from "../data/projects.js";
+import { LANDINGS } from "../lib/landings.js";
 import { track } from "../lib/tracking.js";
 import { PhoneIcon } from "./AmenIcon.jsx";
 
@@ -39,6 +40,16 @@ export default function Footer() {
                 {CITIES.map((c) => (
                   <li key={c.slug}>
                     <Link to={"/projects-in-" + c.slug}>Gaurs Projects in {c.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Popular searches">
+              <h3>Popular Searches</h3>
+              <ul>
+                {LANDINGS.map((l) => (
+                  <li key={l.slug}>
+                    <Link to={"/" + l.slug}>{l.label}</Link>
                   </li>
                 ))}
               </ul>
