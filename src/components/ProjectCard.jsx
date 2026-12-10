@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { cardPhoto } from "../lib/images.js";
 
 export function projectLocLine(p) {
   if (!p.location) return p.cityName;
@@ -6,7 +7,7 @@ export function projectLocLine(p) {
 }
 
 export default function ProjectCard({ p, eager = false }) {
-  const img = p.hero || (p.gallery && p.gallery[0]) || "";
+  const img = cardPhoto(p);
   return (
     <article className="card">
       <Link className="card-media" to={"/projects/" + p.slug} aria-label={"View " + p.name}>

@@ -1,40 +1,38 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import EnquiryForm from "../components/EnquiryForm.jsx";
+import AmenIcon, { PhoneIcon, iconNameFor } from "../components/AmenIcon.jsx";
 import ProjectCard, { projectLocLine } from "../components/ProjectCard.jsx";
 import Seo from "../components/Seo.jsx";
 import { useToast } from "../components/Toast.jsx";
 import { SITE } from "../config.js";
 import { PROJECTS, projectBySlug, relatedProjects, waLink } from "../data/projects.js";
+import { displayHero } from "../lib/images.js";
 import { submitLead, validName, validPhone } from "../lib/lead.js";
+import { openLeadPopup } from "../lib/popup.js";
 import { track } from "../lib/tracking.js";
 import NotFound from "./NotFound.jsx";
-
-function iconFor(text) {
-  const t = String(text).toLowerCase();
-  if (t.includes("pool")) return "🏊";
-  if (t.includes("gym") || t.includes("fitness")) return "🏋️";
-  if (t.includes("club")) return "🏛️";
-  if (t.includes("tennis") || t.includes("sport") || t.includes("cricket") || t.includes("basketball")) return "🏸";
-  if (t.includes("garden") || t.includes("green") || t.includes("park")) return "🌳";
-  if (t.includes("metro")) return "🚇";
-  if (t.includes("expressway") || t.includes("highway") || t.includes("nh-") || t.includes("road")) return "🛣️";
-  if (t.includes("school") || t.includes("education")) return "🎓";
-  if (t.includes("hospital") || t.includes("health")) return "🏥";
-  if (t.includes("mall") || t.includes("market") || t.includes("retail")) return "🛍️";
-  if (t.includes("airport")) return "✈️";
-  if (t.includes("security") || t.includes("cctv")) return "🛡️";
-  if (t.includes("yoga") || t.includes("meditation")) return "🧘";
-  if (t.includes("kid") || t.includes("children") || t.includes("play")) return "🧸";
-  if (t.includes("golf")) return "⛳";
-  return "✦";
-}
+import "../styles/premium.css";
+import "../styles/project.css";
 
 function scrollToId(id) {
   const el = document.getElementById(id);
   if (!el) return;
   const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+}
+
+const norm = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
+
+// Highlights must not repeat amenities (e.g. "Swimming Pool, Kids Pool
+// and Jacuzzi" listed in both) — drop any highlight that matches an
+// amenity, exactly or by containment, case-insensitively.
+function dedupeHighlights(highlights, amenities) {
+  const amen = (amenities || []).map(norm);
+  return (highlights || []).filter((h) => {
+    const n = norm(h);
+    return !amen.some((a) => a === n || a.includes(n) || n.includes(a));
+  });
 }
 
 function MiniForm({ p }) {
@@ -129,20 +127,82 @@ function MiniForm({ p }) {
   );
 }
 
+function Lightbox({ lb, onClose, onNav }) {
+  useEffect(() => {
+    if (!lb) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") onNav(1);
+      if (e.key === "ArrowLeft") onNav(-1);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [lb, onClose, onNav]);
+  if (!lb) return null;
+  const src = lb.list[lb.i];
+  return (
+    <div className="lbx" role="dialog" aria-modal="true" aria-label="Image viewer" onClick={onClose}>
+      <button type="button" className="lbx-close" aria-label="Close viewer" onClick={onClose}>
+        ×
+      </button>
+      {lb.list.length > 1 && (
+        <>
+          <button
+            type="button"
+            className="lbx-btn prev"
+            aria-label="Previous image"
+            onClick={(e) => {
+              e.stopPropagation();
+              onNav(-1);
+            }}
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            className="lbx-btn next"
+            aria-label="Next image"
+            onClick={(e) => {
+              e.stopPropagation();
+              onNav(1);
+            }}
+          >
+            ›
+          </button>
+        </>
+      )}
+      <img src={src} alt="" onClick={(e) => e.stopPropagation()} />
+      <span className="lbx-count">
+        {lb.i + 1} / {lb.list.length}
+      </span>
+    </div>
+  );
+}
+
 export default function ProjectDetail() {
   const { slug } = useParams();
   const p = projectBySlug(slug);
+  const [lb, setLb] = useState(null);
   useEffect(() => {
     if (p) {
       track("page_view", { view: "project", project: p.slug });
       track("view_project", { project: p.slug, city: p.city });
     }
   }, [p]);
+  useEffect(() => setLb(null), [slug]);
   if (!p) return <NotFound />;
 
   const loc = projectLocLine(p);
-  const gallery = [p.hero, ...(p.gallery || [])].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
+  const heroImg = displayHero(p);
+  const gallery = [heroImg, ...(p.gallery || [])].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
   const related = relatedProjects(p, 3);
+  const highlights = dedupeHighlights(p.highlights, p.amenities);
+  const mapSrc =
+    "https://www.google.com/maps?q=" + encodeURIComponent(p.name + ", " + loc) + "&output=embed";
+
+  const openLb = (list, i) => setLb({ list, i });
+  const navLb = (d) =>
+    setLb((cur) => (cur ? { list: cur.list, i: (cur.i + d + cur.list.length) % cur.list.length } : cur));
 
   const faqs = [];
   faqs.push({
@@ -171,12 +231,12 @@ export default function ProjectDetail() {
 
   const anchors = [
     ["overview", "Overview"],
-    ...(p.highlights.length ? [["highlights", "Highlights"]] : []),
+    ...(highlights.length ? [["highlights", "Highlights"]] : []),
     ...(p.amenities.length ? [["amenities", "Amenities"]] : []),
-    ...(p.priceRows.length ? [["price-list", "Price List"]] : []),
-    ...(p.plans.length ? [["floor-plans", "Plans"]] : []),
+    ["price-list", "Price List"],
+    ["floor-plans", "Floor Plans"],
     ...(gallery.length ? [["gallery", "Gallery"]] : []),
-    ...(p.locationAdvantages.length || p.locationMap ? [["location", "Location"]] : []),
+    ["location", "Location"],
     ["enquire", "Enquire"],
   ];
 
@@ -220,296 +280,375 @@ export default function ProjectDetail() {
 
   const title = p.metaTitle || p.name + " — " + loc + " | Gaurs Projects";
   const facts = [
-    ...(p.config ? [[iconFor(p.config), p.config, "Configuration"]] : []),
-    ["📍", loc, "Location"],
-    [iconFor(p.type), p.type, "Project type"],
-    ...(p.status ? [["🔑", p.status, "Status"]] : []),
-    ...(p.rera ? [["🛡️", p.rera, "RERA number"]] : [["🛡️", p.reraNote || "Coming Soon", "RERA status"]]),
-    ["🏷️", p.startingPrice || "On Request", "Starting price"],
+    ...(p.config ? [["grid", p.config, "Configuration"]] : []),
+    ["pin", loc, "Location"],
+    ["building", p.type, "Project type"],
+    ...(p.status ? [["key", p.status, "Status"]] : []),
+    ...(p.rera ? [["shield", p.rera, "RERA number"]] : [["shield", p.reraNote || "Coming Soon", "RERA status"]]),
+    ["tag", p.startingPrice || "On Request", "Starting price"],
   ];
 
   return (
-    <div className="wrap">
-      <Seo title={title} description={p.metaDesc} path={"projects/" + p.slug} image={p.hero || undefined} jsonLd={jsonLd} />
+    <div className="pdx">
+      <div className="wrap">
+        <Seo title={title} description={p.metaDesc} path={"projects/" + p.slug} image={heroImg || undefined} jsonLd={jsonLd} />
 
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link to="/">Home</Link> <span aria-hidden="true">›</span>
-        <Link to="/projects">Projects</Link> <span aria-hidden="true">›</span>
-        <Link to={"/projects-in-" + p.city}>{p.cityName}</Link> <span aria-hidden="true">›</span>
-        <span aria-current="page">{p.name}</span>
-      </nav>
-
-      <section className="p-hero">
-        {p.hero ? <img src={p.hero} alt={p.name + " — " + loc} fetchPriority="high" width="1680" height="720" /> : null}
-        <div className="p-hero-in">
-          <div className="offer-badges">
-            <span className="offer-badge">{p.type}</span>
-            {p.status ? <span className="offer-badge alt">{p.status}</span> : null}
-            {p.rera ? <span className="offer-badge alt">RERA: {p.rera}</span> : null}
-          </div>
-          <h1>{p.name}</h1>
-          <p className="p-loc">
-            📍 {loc}
-            {p.config ? " · " + p.config : ""}
-          </p>
-          {p.startingPrice ? <p className="p-tagline">Starting from {p.startingPrice}</p> : null}
-        </div>
-      </section>
-
-      <div className="anchor-nav">
-        <nav aria-label="On this page">
-          {anchors.map(([id, label]) => (
-            <a
-              key={id}
-              href={"#" + id}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToId(id);
-              }}
-            >
-              {label}
-            </a>
-          ))}
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <Link to="/">Home</Link> <span aria-hidden="true">›</span>
+          <Link to="/projects">Projects</Link> <span aria-hidden="true">›</span>
+          <Link to={"/projects-in-" + p.city}>{p.cityName}</Link> <span aria-hidden="true">›</span>
+          <span aria-current="page">{p.name}</span>
         </nav>
-        <a className="anchor-cta" href={"tel:+" + SITE.phoneIntl} onClick={() => track("call_click", { project: p.slug })}>
-          ☎ {SITE.phoneDisplay}
-        </a>
-      </div>
 
-      <div className="ribbon" aria-label="Quick facts">
-        {facts.map(([icon, label, sub], i) => (
-          <div className="ribbon-item" key={i}>
-            <span className="ric" aria-hidden="true">
-              {icon}
-            </span>
-            <b>{label}</b>
-            <span>{sub}</span>
+        <section className="pd-hero">
+          {heroImg ? <img src={heroImg} alt={p.name + " — " + loc} fetchPriority="high" width="1680" height="720" /> : null}
+          <div className="pd-hero-in">
+            <div className="offer-badges">
+              <span className="offer-badge">{p.type}</span>
+              {p.status ? <span className="offer-badge alt">{p.status}</span> : null}
+              {p.rera ? <span className="offer-badge alt">RERA: {p.rera}</span> : null}
+            </div>
+            <h1>{p.name}</h1>
+            <p className="pd-loc">
+              <AmenIcon name="pin" size={17} /> {loc}
+              {p.config ? " · " + p.config : ""}
+            </p>
+            {p.startingPrice ? <p className="pd-tagline">Starting from {p.startingPrice}</p> : null}
           </div>
-        ))}
-      </div>
+        </section>
 
-      <div className="detail-grid">
-        <div className="detail-main">
-          <section id="overview" className="sec-anchor">
-            <h2 className="sec-title">Overview</h2>
-            <p className="detail-desc">{p.overview}</p>
-            {p.rera ? (
-              <p className="detail-desc">
-                <b>RERA:</b> {p.rera} — as published for this project; please verify on the state RERA portal
-                before booking.
-              </p>
-            ) : (
-              <p className="detail-desc">
-                <b>RERA:</b> {p.reraNote ? "Status as published: " + p.reraNote + " — no RERA number published yet. " : "No RERA number has been published for this upcoming project yet — "}
-                please verify registration status before booking.
-              </p>
-            )}
-          </section>
+        <div className="pd-actions">
+          <button type="button" className="pd-act gold" onClick={() => openLeadPopup(p.slug, "Price List")}>
+            Get price list
+          </button>
+          <button type="button" className="pd-act" onClick={() => openLeadPopup(p.slug, "Floor Plans")}>
+            Get floor plans
+          </button>
+          <button type="button" className="pd-act" onClick={() => openLeadPopup(p.slug, "Brochure")}>
+            Download brochure
+          </button>
+          <a
+            className="pd-act ghost"
+            href={"tel:+" + SITE.phoneIntl}
+            data-track="call_click"
+            onClick={() => track("call_click", { project: p.slug, where: "pd-actions" })}
+          >
+            <PhoneIcon size={15} /> {SITE.phoneDisplay}
+          </a>
+        </div>
 
-          {p.highlights.length ? (
-            <section id="highlights" className="sec-anchor">
-              <h2 className="sec-title">Project highlights</h2>
-              <ul className="highlights">
-                {p.highlights.map((h, i) => (
-                  <li key={i}>
-                    <span aria-hidden="true">{iconFor(h)}</span> {h}
-                  </li>
-                ))}
-              </ul>
+        <div className="anchor-nav">
+          <nav aria-label="On this page">
+            {anchors.map(([id, label]) => (
+              <a
+                key={id}
+                href={"#" + id}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToId(id);
+                }}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+          <a className="anchor-cta" href={"tel:+" + SITE.phoneIntl} onClick={() => track("call_click", { project: p.slug })}>
+            <PhoneIcon size={15} /> {SITE.phoneDisplay}
+          </a>
+        </div>
+
+        <div className="ribbon" aria-label="Quick facts">
+          {facts.map(([icon, label, sub], i) => (
+            <div className="ribbon-item" key={i}>
+              <span className="ric" aria-hidden="true">
+                <AmenIcon name={icon} size={20} />
+              </span>
+              <b>{label}</b>
+              <span className="rsub">{sub}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="detail-grid">
+          <div className="detail-main">
+            <section id="overview" className="sec-anchor pd-panel">
+              <h2 className="pd-h2">Overview</h2>
+              <p className="detail-desc">{p.overview}</p>
+              {p.rera ? (
+                <p className="detail-desc">
+                  <b>RERA:</b> {p.rera} — as published for this project; please verify on the state RERA portal
+                  before booking.
+                </p>
+              ) : (
+                <p className="detail-desc">
+                  <b>RERA:</b> {p.reraNote ? "Status as published: " + p.reraNote + " — no RERA number published yet. " : "No RERA number has been published for this upcoming project yet — "}
+                  please verify registration status before booking.
+                </p>
+              )}
             </section>
-          ) : null}
 
-          {p.amenities.length ? (
-            <section id="amenities" className="sec-anchor">
-              <h2 className="sec-title">Amenities</h2>
-              <div className="amen-grid">
-                {p.amenities.map((a, i) => (
-                  <div className="amen-card" key={i}>
-                    <span aria-hidden="true">{iconFor(a)}</span>
-                    <b>{a}</b>
-                  </div>
-                ))}
-              </div>
-            </section>
-          ) : null}
+            {highlights.length ? (
+              <section id="highlights" className="sec-anchor pd-panel">
+                <h2 className="pd-h2">Project highlights</h2>
+                <ul className="pd-highlights">
+                  {highlights.map((h, i) => (
+                    <li key={i}>
+                      <span className="pd-ic" aria-hidden="true">
+                        <AmenIcon name={iconNameFor(h)} size={19} />
+                      </span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
 
-          {p.priceRows.length ? (
-            <section id="price-list" className="sec-anchor">
-              <h2 className="sec-title">Price list</h2>
-              <div className="price-wrap">
-                <table className="price">
-                  <thead>
-                    <tr>
-                      {p.priceHeader.map((h, i) => (
-                        <th key={i}>{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {p.priceRows.map((row, i) => (
-                      <tr key={i}>
-                        {row.map((c, j) => (
-                          <td key={j} className={j === row.length - 1 ? "price" : j === 1 ? "type" : undefined}>
-                            {c}
-                          </td>
+            {p.amenities.length ? (
+              <section id="amenities" className="sec-anchor pd-panel">
+                <h2 className="pd-h2">Amenities</h2>
+                <div className="pd-amen-grid">
+                  {p.amenities.map((a, i) => (
+                    <div className="pd-amen" key={i}>
+                      <span className="pd-ic" aria-hidden="true">
+                        <AmenIcon name={iconNameFor(a)} size={21} />
+                      </span>
+                      <b>{a}</b>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            <section id="price-list" className="sec-anchor pd-panel">
+              <h2 className="pd-h2">Price list</h2>
+              {p.priceRows.length ? (
+                <>
+                  <div className="price-wrap">
+                    <table className="price">
+                      <thead>
+                        <tr>
+                          {p.priceHeader.map((h, i) => (
+                            <th key={i}>{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {p.priceRows.map((row, i) => (
+                          <tr key={i}>
+                            {row.map((c, j) => (
+                              <td key={j} className={j === row.length - 1 ? "price" : j === 1 ? "type" : undefined}>
+                                {c}
+                              </td>
+                            ))}
+                          </tr>
                         ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="fineprint">
-                Prices as published on the project page; “On Request” units are priced on enquiry. Final
-                pricing, payment plans and availability are confirmed by our desk — call {SITE.phoneDisplay}.
-              </p>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="fineprint">
+                    Prices as published on the project page; “On Request” units are priced on enquiry. Final
+                    pricing, payment plans and availability are confirmed by our desk — call {SITE.phoneDisplay}.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="detail-desc">
+                    {p.startingPrice
+                      ? "Prices start from " + p.startingPrice + " as published by the developer. The full price list — every configuration, floor and payment plan — is available on request."
+                      : "This project is priced on request. The full price list — every configuration, floor and payment plan — is available from our desk."}
+                  </p>
+                  <div className="pd-cta-row">
+                    <button type="button" className="pd-act gold" onClick={() => openLeadPopup(p.slug, "Price List")}>
+                      Get price list
+                    </button>
+                    <a
+                      className="pd-act"
+                      target="_blank"
+                      rel="noopener"
+                      href={waLink("Hi, please share the price list for " + p.name + " (" + loc + ").")}
+                      data-track="whatsapp_click"
+                      onClick={() => track("whatsapp_click", { project: p.slug, where: "price" })}
+                    >
+                      Ask on WhatsApp
+                    </a>
+                  </div>
+                </>
+              )}
             </section>
-          ) : (
-            <section id="price-list" className="sec-anchor">
-              <h2 className="sec-title">Price</h2>
-              <p className="detail-desc">
-                {p.startingPrice
-                  ? "Prices start from " + p.startingPrice + " as published by the developer. "
-                  : ""}
-                Full price list on request — send an enquiry or call {SITE.phoneDisplay}.
-              </p>
-            </section>
-          )}
 
-          {p.plans.length ? (
-            <section id="floor-plans" className="sec-anchor">
-              <h2 className="sec-title">Floor plans &amp; master plan</h2>
-              <div className="plan-grid">
-                {p.plans.map((src, i) => (
-                  <figure className="plan-card" key={i}>
-                    <img src={src} alt={p.name + ", " + loc + " — floor plan " + (i + 1)} loading="lazy" decoding="async" width="900" height="640" />
-                    <figcaption>
-                      {p.name} — Plan {i + 1}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+            <section id="floor-plans" className="sec-anchor pd-panel">
+              <h2 className="pd-h2">Floor plans</h2>
+              {p.plans.length ? (
+                <div className="pd-plan-grid">
+                  {p.plans.map((src, i) => (
+                    <figure className="pd-plan" key={i}>
+                      <button type="button" onClick={() => openLb(p.plans, i)} aria-label={"View floor plan " + (i + 1) + " larger"}>
+                        <img src={src} alt={p.name + ", " + loc + " — floor plan " + (i + 1)} loading="lazy" decoding="async" width="900" height="640" />
+                      </button>
+                      <figcaption>
+                        {p.name} — Plan {i + 1}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <p className="detail-desc">
+                    Detailed floor plans and the master plan for {p.name} are shared by our desk on request —
+                    tell us the configuration you are considering and we will send the matching plans.
+                  </p>
+                  <div className="pd-cta-row">
+                    <button type="button" className="pd-act gold" onClick={() => openLeadPopup(p.slug, "Floor Plans")}>
+                      Get floor plans
+                    </button>
+                    <button type="button" className="pd-act" onClick={() => openLeadPopup(p.slug, "Brochure")}>
+                      Download brochure
+                    </button>
+                  </div>
+                </>
+              )}
             </section>
-          ) : null}
 
-          {gallery.length ? (
-            <section id="gallery" className="sec-anchor">
-              <h2 className="sec-title">Gallery</h2>
-              <div className="plan-grid">
-                {gallery.map((src, i) => (
-                  <figure className="plan-card" key={i}>
-                    <img
-                      src={src}
-                      alt={p.name + ", " + loc + " — gallery image " + (i + 1)}
-                      loading="lazy"
-                      decoding="async"
-                      width="900"
-                      height="640"
-                    />
-                    <figcaption>
-                      {p.name} — {loc}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </section>
-          ) : null}
+            {gallery.length ? (
+              <section id="gallery" className="sec-anchor pd-panel">
+                <h2 className="pd-h2">Gallery</h2>
+                <p className="pd-gal-cap">
+                  {p.name} — {loc}
+                </p>
+                <div className="pd-gallery">
+                  {gallery.map((src, i) => (
+                    <button
+                      type="button"
+                      key={i}
+                      className={"pd-tile" + (i % 5 === 0 ? " tall" : "")}
+                      onClick={() => openLb(gallery, i)}
+                      aria-label={"View gallery image " + (i + 1) + " of " + p.name + " larger"}
+                    >
+                      <img
+                        src={src}
+                        alt={p.name + ", " + loc + " — gallery image " + (i + 1)}
+                        loading="lazy"
+                        decoding="async"
+                        width="900"
+                        height="640"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ) : null}
 
-          {p.locationAdvantages.length || p.locationMap ? (
-            <section id="location" className="sec-anchor">
-              <h2 className="sec-title">Location advantages</h2>
+            <section id="location" className="sec-anchor pd-panel">
+              <h2 className="pd-h2">Location</h2>
               {p.locationAdvantages.length ? (
-                <div className="loc-grid">
+                <div className="pd-loc-grid">
                   {p.locationAdvantages.map((l, i) => (
-                    <div className="loc-card" key={i}>
-                      <span aria-hidden="true">{iconFor(l)}</span>
+                    <div className="pd-loc-card" key={i}>
+                      <span className="pd-ic" aria-hidden="true">
+                        <AmenIcon name={iconNameFor(l)} size={19} />
+                      </span>
                       <b>{l}</b>
                     </div>
                   ))}
                 </div>
               ) : null}
-              {p.locationMap ? (
-                <figure className="plan-card" style={{ marginTop: 16 }}>
-                  <img src={p.locationMap} alt={p.name + ", " + loc + " — location map"} loading="lazy" decoding="async" width="1200" height="800" />
-                  <figcaption>
-                    {p.name} — location map, {loc}
-                  </figcaption>
-                </figure>
-              ) : null}
+              <div className="pd-map">
+                <iframe
+                  title={"Map — " + p.name + ", " + loc}
+                  src={mapSrc}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+              <p className="fineprint">
+                Map shows the project locality — {loc}. Exact plot location is confirmed by our desk on enquiry.
+              </p>
             </section>
-          ) : null}
 
-          <section className="sec-anchor" aria-labelledby="faq-h">
-            <h2 className="sec-title" id="faq-h">
-              Frequently asked questions
-            </h2>
-            {faqs.map((f, i) => (
-              <details key={i} className="faq-item">
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </section>
+            <section className="sec-anchor pd-panel" aria-labelledby="faq-h">
+              <h2 className="pd-h2" id="faq-h">
+                Frequently asked questions
+              </h2>
+              {faqs.map((f, i) => (
+                <details key={i} className="faq-item">
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </section>
+          </div>
+
+          <aside className="sticky-side">
+            <MiniForm p={p} />
+            <div className="facts">
+              <h3>Quick facts</h3>
+              <dl>
+                <div className="row">
+                  <dt>Location</dt>
+                  <dd>{loc}</dd>
+                </div>
+                <div className="row">
+                  <dt>Type</dt>
+                  <dd>{p.type}</dd>
+                </div>
+                {p.config ? (
+                  <div className="row">
+                    <dt>Configuration</dt>
+                    <dd>{p.config}</dd>
+                  </div>
+                ) : null}
+                {p.status ? (
+                  <div className="row">
+                    <dt>Status</dt>
+                    <dd>{p.status}</dd>
+                  </div>
+                ) : null}
+                <div className="row">
+                  <dt>RERA</dt>
+                  <dd>{p.rera || p.reraNote || "Coming Soon"}</dd>
+                </div>
+                <div className="row">
+                  <dt>Price</dt>
+                  <dd>{p.startingPrice || "On Request"}</dd>
+                </div>
+              </dl>
+              <div className="cta-stack">
+                <button type="button" className="btn" onClick={() => openLeadPopup(p.slug, "Price List")}>
+                  Get price list
+                </button>
+                <button type="button" className="btn ghost" onClick={() => openLeadPopup(p.slug, "Brochure")}>
+                  Download brochure
+                </button>
+              </div>
+            </div>
+          </aside>
         </div>
 
-        <aside className="sticky-side">
-          <MiniForm p={p} />
-          <div className="facts">
-            <h3>Quick facts</h3>
-            <ul>
-              <li>
-                <span>Location</span>
-                <b>{loc}</b>
-              </li>
-              <li>
-                <span>Type</span>
-                <b>{p.type}</b>
-              </li>
-              {p.config ? (
-                <li>
-                  <span>Configuration</span>
-                  <b>{p.config}</b>
-                </li>
-              ) : null}
-              {p.status ? (
-                <li>
-                  <span>Status</span>
-                  <b>{p.status}</b>
-                </li>
-              ) : null}
-              <li>
-                <span>RERA</span>
-                <b>{p.rera || p.reraNote || "Coming Soon"}</b>
-              </li>
-              <li>
-                <span>Price</span>
-                <b>{p.startingPrice || "On Request"}</b>
-              </li>
-            </ul>
-          </div>
-        </aside>
+        {related.length ? (
+          <section aria-labelledby="rel-h" style={{ marginTop: 44 }}>
+            <div className="sec-head">
+              <h2 className="pd-h2" id="rel-h">
+                Related projects
+              </h2>
+              <Link className="sec-link" to={"/projects-in-" + p.city}>
+                All Gaurs projects in {p.cityName} →
+              </Link>
+            </div>
+            <div className="grid">
+              {related.map((r) => (
+                <ProjectCard key={r.slug} p={r} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <section id="enquire" className="sec-anchor" style={{ marginTop: 44 }}>
+          <EnquiryForm defaultProject={p.slug} heading={"Enquire about " + p.name} />
+        </section>
       </div>
 
-      {related.length ? (
-        <section aria-labelledby="rel-h" style={{ marginTop: 44 }}>
-          <div className="sec-head">
-            <h2 className="sec-title" id="rel-h">
-              Related projects
-            </h2>
-            <Link className="sec-link" to={"/projects-in-" + p.city}>
-              All Gaurs projects in {p.cityName} →
-            </Link>
-          </div>
-          <div className="grid">
-            {related.map((r) => (
-              <ProjectCard key={r.slug} p={r} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      <section id="enquire" className="sec-anchor" style={{ marginTop: 44 }}>
-        <EnquiryForm defaultProject={p.slug} heading={"Enquire about " + p.name} />
-      </section>
+      <Lightbox lb={lb} onClose={() => setLb(null)} onNav={navLb} />
     </div>
   );
 }

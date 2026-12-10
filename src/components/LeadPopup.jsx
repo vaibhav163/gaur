@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { SITE } from "../config.js";
 import { PROJECTS, projectBySlug } from "../data/projects.js";
+import { cardPhoto } from "../lib/images.js";
 import { submitLead, validName, validPhone } from "../lib/lead.js";
+import { OPEN_LEAD_EVENT } from "../lib/popup.js";
 import { useToast } from "./Toast.jsx";
 
 // Lead-capture popup — appears once per session, ~6 seconds after landing
@@ -37,11 +39,13 @@ export default function LeadPopup() {
   const [project, setProject] = useState("");
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
+  const [intent, setIntent] = useState("");
+  const [brochureReady, setBrochureReady] = useState("");
 
   const slugMatch = pathname.match(/^\/projects\/([a-z0-9-]+)$/);
   const urlProject = slugMatch ? projectBySlug(slugMatch[1]) : null;
   const sel = projectBySlug(project);
-  const heroImg = (sel && sel.hero && !PLACEHOLDER_SLUGS.has(sel.slug)) ? sel.hero : "";
+  const heroImg = sel && !PLACEHOLDER_SLUGS.has(sel.slug) ? cardPhoto(sel) : "";
   const heading = sel ? sel.name : "Gaurs Group Projects";
 
   useEffect(() => {
@@ -71,6 +75,26 @@ export default function LeadPopup() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open ]);
 
+  // Programmatic open — "Get price list" / "Get floor plans" /
+  // "Download brochure" buttons anywhere on the site dispatch
+  // OPEN_LEAD_EVENT with the project slug and the visitor's intent.
+  useEffect(() => {
+    const handler = (e) => {
+      const { slug, intent: newIntent } = e.detail || {};
+      const target = projectBySlug(slug);
+      setProject(target ? target.slug : slug || "general");
+      setIntent(newIntent || "");
+      setBrochureReady("");
+      setErrors({});
+      setOpen(true);
+      try {
+        sessionStorage.setItem(SEEN_KEY, "1");
+      } catch (err) {}
+    };
+    window.addEventListener(OPEN_LEAD_EVENT, handler);
+    return () => window.removeEventListener(OPEN_LEAD_EVENT, handler);
+  }, []);
+
   if (!open) return null;
 
   async function onSubmit(ev) {
@@ -89,6 +113,14 @@ export default function LeadPopup() {
     const source =
       pathname === "/" ? "homepage popup" : urlProject ? "project page popup (" + urlProject.name + ")" : "city page popup";
     const bits = ["Enquiry via " + source + "."];
+    if (intent) {
+      bits.push("Intent: " + intent + " for " + projectName + ".");
+      if (!message.trim()) {
+        if (intent === "Price List") bits.push("Please share the current price list.");
+        else if (intent === "Floor Plans") bits.push("Please share the floor plans.");
+        else if (intent === "Brochure") bits.push("Please share the project brochure.");
+      }
+    }
     if (message.trim()) bits.push(message.trim());
     if (email.trim()) bits.push("Email: " + email.trim());
     bits.push("Consent: Yes — call/SMS/email/WhatsApp.");
@@ -103,7 +135,12 @@ export default function LeadPopup() {
     setSending(true);
     const sent = await submitLead(payload, project, toast);
     setSending(false);
-    if (sent) setOpen(false);
+    if (sent) {
+      // Brochure intent: keep the popup open and offer the info-sheet
+      // download now that the lead has been captured.
+      if (intent === "Brochure" && projectBySlug(project)) setBrochureReady(project);
+      else setOpen(false);
+    }
   }
 
   return (
@@ -117,6 +154,32 @@ export default function LeadPopup() {
             <img src={heroImg} alt="" />
           </div>
         )}
+        {brochureReady ? (
+          <div className="leadpop-form leadpop-done" role="dialog" aria-modal="true" aria-label="Brochure ready">
+            <h2 className="serif">{heading}</h2>
+            <p className="leadpop-sub">
+              Thank you — your enquiry is with our desk. Your project info sheet is ready:
+            </p>
+            <a
+              className="leadpop-submit leadpop-download"
+              href={"/brochures/" + brochureReady + ".pdf"}
+              download
+              onClick={(e) => e.stopPropagation()}
+            >
+              Download brochure (PDF)
+            </a>
+            <button type="button" className="leadpop-submit leadpop-done-close" onClick={() => setOpen(false)}>
+              Done
+            </button>
+            <p className="fineprint">
+              Prefer talking? Call{" "}
+              <a href={"tel:+" + SITE.phoneIntl} data-track="call_click">
+                {SITE.phoneDisplay}
+              </a>
+              . No spam, ever.
+            </p>
+          </div>
+        ) : (
         <form
           className="enquiry leadpop-form"
           noValidate
@@ -127,7 +190,15 @@ export default function LeadPopup() {
           onClick={(e) => e.stopPropagation()}
         >
           <h2 className="serif">{heading}</h2>
-          <p className="leadpop-sub">Find your dream home today with our expert assistance.</p>
+          <p className="leadpop-sub">
+            {intent === "Price List"
+              ? "Get the current price list for this project — our desk will call you back."
+              : intent === "Floor Plans"
+                ? "Get the floor plans for this project — our desk will call you back."
+                : intent === "Brochure"
+                  ? "Tell us where to reach you — the brochure download opens right after."
+                  : "Find your dream home today with our expert assistance."}
+          </p>
           <label>
             Project of Interest
             <select name="project" value={project} onChange={(e) => setProject(e.target.value)}>
@@ -229,6 +300,7 @@ export default function LeadPopup() {
             . No spam, ever.
           </p>
         </form>
+        )}
       </div>
     </div>
   );

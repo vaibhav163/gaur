@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { SITE } from "../config.js";
 import { track } from "../lib/tracking.js";
+import { PhoneIcon } from "./AmenIcon.jsx";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -56,7 +57,7 @@ export default function Header() {
           onClick={() => track("call_click", { href: "tel:+" + SITE.phoneIntl })}
           aria-label={"Call " + SITE.phoneDisplay}
         >
-          <span aria-hidden="true">☎</span>
+          <PhoneIcon size={16} />
           <span className="call-label">{SITE.phoneDisplay}</span>
         </a>
       </div>

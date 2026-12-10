@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { CITIES, SITE } from "../config.js";
 import { PROJECTS, waLink } from "../data/projects.js";
 import { track } from "../lib/tracking.js";
+import { PhoneIcon } from "./AmenIcon.jsx";
 
 export const OPEN_COOKIE_PREFS_EVENT = "gaurs:open-cookie-prefs";
 
@@ -104,7 +105,7 @@ export default function Footer() {
           data-track="call_click"
           onClick={() => track("call_click")}
         >
-          ☎ Call now
+          <PhoneIcon size={15} /> Call
         </a>
         <a
           className="btn small wa"
