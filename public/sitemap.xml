@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.gaurproject.in/</loc>
     <lastmod>2026-11-09</lastmod>
@@ -237,7 +237,11 @@
   </url>
   <url>
     <loc>https://www.gaurproject.in/projects/gaurs-sector-150-noida</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <image:image>
+      <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/hero.webp</image:loc>
+      <image:title>Gaurs Sector 150 Noida artistic impression</image:title>
+    </image:image>
     <priority>0.7</priority>
   </url>
   <url>
@@ -319,5 +323,19 @@
     <loc>https://www.gaurproject.in/projects/gaur-city-arcade</loc>
     <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.gaurproject.in/blogs</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.gaurproject.in/blogs/gaurs-sector-150-noida-launch-updates</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/hero.webp</image:loc>
+      <image:title>Gaurs Sector 150 Noida artistic impression</image:title>
+    </image:image>
   </url>
 </urlset>

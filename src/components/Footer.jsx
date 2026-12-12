@@ -64,6 +64,9 @@ export default function Footer() {
                   <Link to="/projects">All {PROJECTS.length} projects</Link>
                 </li>
                 <li>
+                  <Link to="/blogs">Blogs</Link>
+                </li>
+                <li>
                   <Link to="/about">About Gaurs Group</Link>
                 </li>
                 <li>
