@@ -1289,7 +1289,14 @@ export const PROJECTS = [
   "priceHeader": [],
   "priceRows": [],
   "hero": "/images/projects/gaurs-sector-150-noida/hero.webp",
-  "gallery": [],
+  "gallery": [
+   "/images/projects/gaurs-sector-150-noida/gallery-1.webp",
+   "/images/projects/gaurs-sector-150-noida/gallery-2.webp"
+  ],
+  "galleryAlts": [
+   "Gaurs Sector 150 Noida landscaped greens — artistic impression",
+   "Gaurs Sector 150 Noida lifestyle and amenities — illustrative amenities, not confirmed project facilities"
+  ],
   "plans": [],
   "locationMap": "",
   "metaTitle": "Gaurs Sector 150, Noida — Price on Request",

@@ -211,6 +211,18 @@ export default function BlogPost() {
           with any membership fees and usage rules — once documents become available.
         </p>
 
+                <figure className="blog-hero">
+          <img
+            src="/images/projects/gaurs-sector-150-noida/gallery-1.webp"
+            alt="Gaurs Sector 150 Noida landscaped greens — artistic impression"
+            width="1280"
+            height="853"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Artistic impression — representative render of green surroundings, may differ from the actual project.</figcaption>
+        </figure>
+
         <h2>Gaurs Sector 150 Noida Apartment Configurations</h2>
         <p>
           The project offers 3, 4 and 5 BHK apartments. These configurations can serve different family
@@ -258,6 +270,18 @@ export default function BlogPost() {
           residential project or the wider neighbourhood, and whether access requires a separate
           membership.
         </p>
+
+                <figure className="blog-hero">
+          <img
+            src="/images/projects/gaurs-sector-150-noida/gallery-2.webp"
+            alt="Gaurs Sector 150 Noida lifestyle and amenities — illustrative amenities, not confirmed project facilities"
+            width="1280"
+            height="853"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustrative amenities — not confirmed project facilities. The final amenities schedule is still awaited.</figcaption>
+        </figure>
 
         <h2>Sector 150 Noida Location and Connectivity</h2>
         <p>

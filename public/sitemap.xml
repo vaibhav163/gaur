@@ -242,6 +242,14 @@
       <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/hero.webp</image:loc>
       <image:title>Gaurs Sector 150 Noida artistic impression</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/gallery-1.webp</image:loc>
+      <image:title>Gaurs Sector 150 Noida landscaped greens — artistic impression</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/gallery-2.webp</image:loc>
+      <image:title>Gaurs Sector 150 Noida lifestyle and amenities — illustrative amenities, not confirmed project facilities</image:title>
+    </image:image>
     <priority>0.7</priority>
   </url>
   <url>
@@ -336,6 +344,14 @@
     <image:image>
       <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/hero.webp</image:loc>
       <image:title>Gaurs Sector 150 Noida artistic impression</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/gallery-1.webp</image:loc>
+      <image:title>Gaurs Sector 150 Noida landscaped greens — artistic impression</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/gallery-2.webp</image:loc>
+      <image:title>Gaurs Sector 150 Noida lifestyle and amenities — illustrative amenities, not confirmed project facilities</image:title>
     </image:image>
   </url>
 </urlset>

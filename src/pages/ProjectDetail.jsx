@@ -526,7 +526,7 @@ export default function ProjectDetail() {
                     >
                       <img
                         src={src}
-                        alt={p.name + ", " + loc + " — gallery image " + (i + 1)}
+                        alt={(p.galleryAlts && p.galleryAlts[i - 1]) || p.name + ", " + loc + " — gallery image " + (i + 1)}
                         loading="lazy"
                         decoding="async"
                         width="900"
