@@ -1,18 +1,10 @@
-// Consent + conversion tracking — ported from the static site's js/site.js.
-// No cookies are written and no tracker loads until the visitor consents.
-// Set SITE.gaId / SITE.metaPixelId in src/config.js to activate.
+// Conversion tracking — ported from the static site's js/site.js.
+// Consent banner removed 2026-12-13 (user order): tracking is on
+// by default. GA4/GTM load from index.html; set SITE.gaId /
+// SITE.metaPixelId in src/config.js to activate the loaders below.
 import { SITE } from "../config.js";
 
-export const consent = { essential: true, analytics: false, marketing: false, decided: false };
-const listeners = new Set();
-export function onConsentChange(fn) {
-  listeners.add(fn);
-  return () => listeners.delete(fn);
-}
-function notify() {
-  listeners.forEach((fn) => fn({ ...consent }));
-}
-
+export const consent = { essential: true, analytics: true, marketing: true, decided: true };
 let gaLoaded = false;
 let pixelLoaded = false;
 
@@ -46,7 +38,7 @@ export function loadAnalytics() {
 export function loadPixel() {
   if (pixelLoaded || !SITE.metaPixelId) return;
   pixelLoaded = true;
-  /* Meta Pixel base code (loads only after marketing consent) */
+  /* Meta Pixel base code */
   const f = window;
   const b = document;
   const e = "script";
@@ -68,14 +60,3 @@ export function loadPixel() {
   window.fbq("track", "PageView");
 }
 
-export function applyConsent() {
-  if (consent.analytics) loadAnalytics();
-  if (consent.marketing) loadPixel();
-}
-
-export function decideConsent(next) {
-  Object.assign(consent, next, { decided: true });
-  applyConsent();
-  track("cookie_consent", { analytics: consent.analytics, marketing: consent.marketing });
-  notify();
-}
