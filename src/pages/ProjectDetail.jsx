@@ -33,12 +33,14 @@ function Eyebrow({ children }) {
 function Strip({ items, dark }) {
   return (
     <div className={"pr-strip" + (dark ? " dark" : "")}>
-      {items.map(([icon, title, sub], i) => (
-        <div className="pr-strip-item" key={i}>
-          <AmenIcon name={icon} size={30} />
-          <span><b>{title}</b>{sub ? <small>{sub}</small> : null}</span>
-        </div>
-      ))}
+      {items.map(([icon, title, sub, act], i) => {
+        const inner = (<><AmenIcon name={icon} size={30} />
+          <span><b>{title}</b>{sub ? <small>{sub}</small> : null}</span></>);
+        if (act && act.to) return <Link className="pr-strip-item pr-click" key={i} to={act.to}>{inner}</Link>;
+        if (act && act.href) return <a className="pr-strip-item pr-click" key={i} href={act.href} {...(act.ext ? { target: "_blank", rel: "noopener" } : {})} onClick={act.onClick}>{inner}</a>;
+        if (act && act.onClick) return <button type="button" className="pr-strip-item pr-click" key={i} onClick={act.onClick}>{inner}</button>;
+        return <div className="pr-strip-item" key={i}>{inner}</div>;
+      })}
     </div>
   );
 }
@@ -156,6 +158,11 @@ export default function ProjectDetail() {
   const reraLabel = p.rera || p.reraNote || "Verify before booking";
   const priceLabel = p.startingPrice || "On Request";
   const popup = (intent) => () => openLeadPopup(p.slug, intent);
+  const actPopup = (intent) => ({ onClick: popup(intent) });
+  const actAnchor = (id) => ({ href: "#" + id });
+  const actTel = { href: "tel:+" + SITE.phoneIntl, onClick: () => track("call_click", { project: p.slug, where: "card" }) };
+  const actWa = { href: waLink("Hi, I'm interested in " + p.name + " (" + loc + "). Please share details."), ext: true,
+    onClick: () => track("whatsapp_click", { project: p.slug, where: "card" }) };
   const openLb = (list, i) => setLb({ list, i });
   const navLb = (d) => setLb((cur) => (cur ? { list: cur.list, i: (cur.i + d + cur.list.length) % cur.list.length } : cur));
 
@@ -195,14 +202,14 @@ export default function ProjectDetail() {
 
   const locCards = (p.locationAdvantages || []).slice(0, 6).map((l) => {
     const m = l.match(/([\d.]+\s*(?:km|mins?|minutes?))/i);
-    return { icon: iconNameFor(l), title: short(l.replace(m ? m[0] : "", "").replace(/[-–:]\s*$/, ""), 52), dist: m ? m[0] : "Nearby" };
+    return { icon: iconNameFor(l), title: short(l.replace(m ? m[0] : "", "").replace(/[-–:]\s*$/, ""), 52), dist: m ? m[0] : "Nearby", act: actPopup("Location") };
   });
   if (!locCards.length) {
     locCards.push(
-      { icon: "pin", title: loc, dist: "Location" },
-      { icon: "building", title: p.cityName + " — " + cityCount + " Gaurs projects listed", dist: "Explore" },
-      { icon: "key", title: "Site visit assistance from our desk", dist: "Free" },
-      { icon: "phone", title: "Exact plot location confirmed on enquiry", dist: "Call" },
+      { icon: "pin", title: loc, dist: "Location", act: actPopup("Location") },
+      { icon: "building", title: p.cityName + " — " + cityCount + " Gaurs projects listed", dist: "Explore", act: { to: "/projects-in-" + p.city } },
+      { icon: "key", title: "Site visit assistance from our desk", dist: "Free", act: actPopup("Site Visit") },
+      { icon: "phone", title: "Exact plot location confirmed on enquiry", dist: "Call", act: actTel },
     );
   }
 
@@ -271,7 +278,10 @@ export default function ProjectDetail() {
             <p className="pr-hero-desc">{short(p.overview, 190)}</p>
             <div className="pr-hero-chips">
               {heroChips.map(([icon, big, small], i) => (
-                <div className="pr-chip" key={i}><AmenIcon name={icon} size={26} /><b>{big}</b><span>{small}</span></div>
+                <button type="button" className="pr-chip pr-click" key={i}
+                  onClick={popup(i === 2 && !isYamuna ? "Price List" : i === 1 && !isYamuna ? "Site Visit" : "Location")}>
+                  <AmenIcon name={icon} size={26} /><b>{big}</b><span>{small}</span>
+                </button>
               ))}
             </div>
             <div className="pr-hero-ctas">
@@ -291,10 +301,10 @@ export default function ProjectDetail() {
           <div className="pr-hl-grid">
             <div className="pr-hl-cards">
               {hlCards.map((c, i) => (
-                <div className="pr-hl-card" key={i}>
+                <button type="button" className="pr-hl-card pr-click" key={i} onClick={popup("Price List")}>
                   <span className="pr-ic"><AmenIcon name={c.icon} size={24} /></span>
                   <span><b>{c.title}</b><small>{c.sub}</small></span>
-                </div>
+                </button>
               ))}
             </div>
             <figure className="pr-hl-photo">
@@ -302,10 +312,10 @@ export default function ProjectDetail() {
             </figure>
           </div>
           <div className="pr-facts-strip">
-            <div><AmenIcon name="pin" size={26} /><span><small>Location</small><b>{loc}</b></span></div>
-            <div><AmenIcon name="grid" size={26} /><span><small>Configuration</small><b>{configLabel}</b></span></div>
-            <div><AmenIcon name="building" size={26} /><span><small>Property Options</small><b>{priceRows.map((r) => r.type).join(", ")}</b></span></div>
-            <div><AmenIcon name="shield" size={26} /><span><small>RERA Status</small><b>{reraLabel}</b></span></div>
+            <button type="button" className="pr-click" onClick={popup("Location")}><AmenIcon name="pin" size={26} /><span><small>Location</small><b>{loc}</b></span></button>
+            <a className="pr-click" href="#price-list"><AmenIcon name="grid" size={26} /><span><small>Configuration</small><b>{configLabel}</b></span></a>
+            <a className="pr-click" href="#floor-plans"><AmenIcon name="building" size={26} /><span><small>Property Options</small><b>{priceRows.map((r) => r.type).join(", ")}</b></span></a>
+            <button type="button" className="pr-click" onClick={popup("Price List")}><AmenIcon name="shield" size={26} /><span><small>RERA Status</small><b>{reraLabel}</b></span></button>
             <button type="button" className="pr-btn solid" onClick={popup("Price List")}>Get Project Details →</button>
           </div>
         </section>
@@ -336,10 +346,10 @@ export default function ProjectDetail() {
           </div>
           <div className="pr-trust-row">
             <Strip items={[
-              ["tag", "Price on Request", "Latest list on enquiry"],
-              ["shield", p.rera ? "RERA Registered" : "RERA Status", reraLabel],
-              ["grid", "Multiple", "Configuration Options"],
-              ["key", "Guided", "Site Visit Assistance"],
+              ["tag", "Price on Request", "Latest list on enquiry", actPopup("Price List")],
+              ["shield", p.rera ? "RERA Registered" : "RERA Status", reraLabel, actPopup("Price List")],
+              ["grid", "Multiple", "Configuration Options", actAnchor("price-list")],
+              ["key", "Guided", "Site Visit Assistance", actPopup("Site Visit")],
             ]} />
             <button type="button" className="pr-btn solid" onClick={popup("Price List")}>Get Latest Price List</button>
           </div>
@@ -354,9 +364,9 @@ export default function ProjectDetail() {
             </div>
             <div className="pr-amen-icons">
               {amenCards.slice(0, 6).map((a, i) => (
-                <div className="pr-amen-icon" key={i}>
+                <button type="button" className="pr-amen-icon pr-click" key={i} onClick={popup("Site Visit")}>
                   <AmenIcon name={iconNameFor(a)} size={28} /><span>{short(a.split(/—|:/)[0], 30)}</span>
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -431,12 +441,13 @@ export default function ProjectDetail() {
             <div>
               <h3 className="pr-subh">Nearby Landmarks</h3>
               <div className="pr-loc-cards">
-                {locCards.map((c, i) => (
-                  <div className="pr-loc-card" key={i}>
-                    <span className="pr-ic"><AmenIcon name={c.icon} size={22} /></span>
-                    <b>{c.title}</b><span className="pr-dist">{c.dist}</span>
-                  </div>
-                ))}
+                {locCards.map((c, i) => {
+                  const inner = (<><span className="pr-ic"><AmenIcon name={c.icon} size={22} /></span>
+                    <b>{c.title}</b><span className="pr-dist">{c.dist}</span></>);
+                  if (c.act && c.act.to) return <Link className="pr-loc-card pr-click" key={i} to={c.act.to}>{inner}</Link>;
+                  if (c.act && c.act.href) return <a className="pr-loc-card pr-click" key={i} href={c.act.href} onClick={c.act.onClick}>{inner}</a>;
+                  return <button type="button" className="pr-loc-card pr-click" key={i} onClick={c.act && c.act.onClick}>{inner}</button>;
+                })}
               </div>
             </div>
             <figure className="pr-loc-photo">
@@ -445,10 +456,10 @@ export default function ProjectDetail() {
             </figure>
           </div>
           <Strip items={[
-            ["pin", loc, "Project location"],
-            ["building", p.cityName, cityCount + " Gaurs projects listed"],
-            ["key", "Site Visit", "Assistance from our desk"],
-            ["phone", SITE.phoneDisplay, "Call for directions"],
+            ["pin", loc, "Project location", actPopup("Location")],
+            ["building", p.cityName, cityCount + " Gaurs projects listed", { to: "/projects-in-" + p.city }],
+            ["key", "Site Visit", "Assistance from our desk", actPopup("Site Visit")],
+            ["phone", SITE.phoneDisplay, "Call for directions", actTel],
           ]} />
         </section>
 
@@ -462,16 +473,16 @@ export default function ProjectDetail() {
             <p className="pr-lead">Thoughtfully planned {p.type.toLowerCase()} spaces with modern specifications, green landscapes and a well-rounded lifestyle at {p.name}.</p>
             <div className="pr-hl8">
               {[...hlCards, ...hlFill].filter((v, i, a) => a.findIndex((x) => x.title === v.title) === i).slice(0, 8).map((c, i) => (
-                <div className="pr-hl8-card" key={i}><AmenIcon name={c.icon} size={30} /><b>{c.title}</b></div>
+                <button type="button" className="pr-hl8-card pr-click" key={i} onClick={popup("Price List")}><AmenIcon name={c.icon} size={30} /><b>{c.title}</b></button>
               ))}
             </div>
           </div>
         </section>
         <Strip dark items={[
-          ["building", "Premium " + p.type + " Living", ""],
-          ["leaf", "Green & Sustainable", "Environment"],
-          ["pin", "Strategic", "Location"],
-          ["tag", "Price " + priceLabel, "Latest list on enquiry"],
+          ["building", "Premium " + p.type + " Living", "", actAnchor("amenities")],
+          ["leaf", "Green & Sustainable", "Environment", actAnchor("gallery")],
+          ["pin", "Strategic", "Location", actPopup("Location")],
+          ["tag", "Price " + priceLabel, "Latest list on enquiry", actPopup("Price List")],
         ]} />
 
         <section className="pr-sec pr-center">
@@ -489,18 +500,18 @@ export default function ProjectDetail() {
                 ["leaf", "Modern Lifestyle", "Thoughtful amenities for comfortable, active living."],
                 ["shield", "RERA Transparency", p.rera ? "RERA " + p.rera + " — verify on the state portal." : "Registration status shared plainly — verify before booking."],
               ].map(([icon, t, s], i) => (
-                <div className="pr-why-row" key={i}>
+                <button type="button" className="pr-why-row pr-click" key={i} onClick={popup(i === 0 ? "Location" : "Price List")}>
                   <span className="pr-ic solid"><AmenIcon name={icon} size={22} /></span>
                   <span><b>{t}</b><small>{s}</small></span>
-                </div>
+                </button>
               ))}
             </div>
           </div>
           <Strip dark items={[
-            ["pin", "Excellent", "Connectivity"],
-            ["book", "Reputed Institutions", "Nearby"],
-            ["tag", "Daily", "Conveniences"],
-            ["building", "Well-Planned", "Community"],
+            ["pin", "Excellent", "Connectivity", actAnchor("location")],
+            ["book", "Reputed Institutions", "Nearby", actAnchor("location")],
+            ["tag", "Daily", "Conveniences", actAnchor("amenities")],
+            ["building", "Well-Planned", "Community", actAnchor("gallery")],
           ]} />
         </section>
 
@@ -512,9 +523,9 @@ export default function ProjectDetail() {
               <p className="pr-lead">Modern amenities designed for relaxation, wellness, recreation and active community living at {p.name}.</p>
               <div className="pr-amen8">
                 {amenCards.slice(0, 8).map((a, i) => (
-                  <div className="pr-amen-icon" key={i}>
+                  <button type="button" className="pr-amen-icon pr-click" key={i} onClick={popup("Site Visit")}>
                     <AmenIcon name={iconNameFor(a)} size={28} /><span>{short(a.split(/—|:/)[0], 34)}</span>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -525,10 +536,10 @@ export default function ProjectDetail() {
             </div>
           </div>
           <Strip dark items={[
-            ["pin", p.name, loc],
-            ["leaf", "Recreational", "Spaces"],
-            ["building", "Community", "Living"],
-            ["shield", "Secure & Peaceful", "Environment"],
+            ["pin", p.name, loc, actPopup("Location")],
+            ["leaf", "Recreational", "Spaces", actAnchor("amenities")],
+            ["building", "Community", "Living", actAnchor("gallery")],
+            ["shield", "Secure & Peaceful", "Environment", actPopup("Site Visit")],
           ]} />
         </section>
 
@@ -553,17 +564,17 @@ export default function ProjectDetail() {
               ["leaf", "Green Environment", "Landscaped areas and open spaces"],
               ["key", "Guided Assistance", "Site visit, price list and booking support"],
             ].map(([icon, t, s], i) => (
-              <div className="pr-about-card" key={i}>
+              <button type="button" className="pr-about-card pr-click" key={i} onClick={popup(i === 3 ? "Site Visit" : i === 0 ? "Location" : "Price List")}>
                 <span className="pr-ic solid"><AmenIcon name={icon} size={22} /></span>
                 <span><b>{t}</b><small>{s}</small></span>
-              </div>
+              </button>
             ))}
           </div>
           <Strip dark items={[
-            ["building", "Modern", p.type + " Living"],
-            ["tag", "Daily", "Conveniences"],
-            ["book", "Reputed Institutions", "Nearby"],
-            ["key", "Long-Term", "Value & Growth"],
+            ["building", "Modern", p.type + " Living", actAnchor("amenities")],
+            ["tag", "Daily", "Conveniences", actAnchor("amenities")],
+            ["book", "Reputed Institutions", "Nearby", actAnchor("location")],
+            ["key", "Long-Term", "Value & Growth", actPopup("Price List")],
           ]} />
         </section>
 
@@ -613,7 +624,7 @@ export default function ProjectDetail() {
             <p className="pr-lead">Want to know more about {p.name} at {loc}? Share your details and our team will get in touch with the latest updates, availability and site visit assistance.</p>
             <div className="pr-enquire-feats">
               {[["phone", "Expert Assistance"], ["key", "Site Visit Support"], ["tag", "Latest Project Updates"]].map(([icon, t], i) => (
-                <div key={i}><AmenIcon name={icon} size={30} /><b>{t}</b></div>
+                <button type="button" className="pr-click" key={i} onClick={popup(i === 1 ? "Site Visit" : "Price List")}><AmenIcon name={icon} size={30} /><b>{t}</b></button>
               ))}
             </div>
             <div className="pr-cta-row">
@@ -627,10 +638,10 @@ export default function ProjectDetail() {
           <div className="pr-enquire-form"><EnquireCard p={p} loc={loc} /></div>
         </section>
         <Strip dark items={[
-          ["shield", "Verified Project", "Information"],
-          ["building", "Dedicated", "Consultation"],
-          ["pin", "Site Visit", "Coordination"],
-          ["key", "End-to-End", "Support"],
+          ["shield", "Verified Project", "Information", actPopup("Price List")],
+          ["building", "Dedicated", "Consultation", actWa],
+          ["pin", "Site Visit", "Coordination", actPopup("Site Visit")],
+          ["key", "End-to-End", "Support", actTel],
         ]} />
         <p className="pr-disclaimer">
           Authorized Channel Partner disclaimer: This website is operated by an authorized channel partner of

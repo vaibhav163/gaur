@@ -779,6 +779,136 @@
       "source": "/gaur-city-arcade/index.html",
       "destination": "/projects/gaur-city-arcade",
       "permanent": true
+    },
+    {
+      "source": "/projects/gaur-aero-heights",
+      "destination": "/projects/aero-heights",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-aero-heights/",
+      "destination": "/projects/aero-heights",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-passport-studios-by-gaurs",
+      "destination": "/projects/passport-studios-by-gaurs",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-passport-studios-by-gaurs/",
+      "destination": "/projects/passport-studios-by-gaurs",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-lpw",
+      "destination": "/projects/lpw",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-lpw/",
+      "destination": "/projects/lpw",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-office-spaces-at-gaur-city-mall",
+      "destination": "/projects/office-spaces-at-gaur-city-mall",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-office-spaces-at-gaur-city-mall/",
+      "destination": "/projects/office-spaces-at-gaur-city-mall",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-victorian-villas-6th-parkview",
+      "destination": "/projects/victorian-villas-6th-parkview",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-victorian-villas-6th-parkview/",
+      "destination": "/projects/victorian-villas-6th-parkview",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-32nd-parkview",
+      "destination": "/projects/32nd-parkview",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-32nd-parkview/",
+      "destination": "/projects/32nd-parkview",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-legacy-by-gaurs",
+      "destination": "/projects/legacy-by-gaurs",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-legacy-by-gaurs/",
+      "destination": "/projects/legacy-by-gaurs",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-aspire-leisure-park-by-gaurs",
+      "destination": "/projects/aspire-leisure-park-by-gaurs",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-aspire-leisure-park-by-gaurs/",
+      "destination": "/projects/aspire-leisure-park-by-gaurs",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-aspire-centurian-park-by-gaurs",
+      "destination": "/projects/aspire-centurian-park-by-gaurs",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-aspire-centurian-park-by-gaurs/",
+      "destination": "/projects/aspire-centurian-park-by-gaurs",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-16th-parkview-independent-floor",
+      "destination": "/projects/16th-parkview-independent-floor",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-16th-parkview-independent-floor/",
+      "destination": "/projects/16th-parkview-independent-floor",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-7th-parkview",
+      "destination": "/projects/7th-parkview",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-7th-parkview/",
+      "destination": "/projects/7th-parkview",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-gaurs-sector-150-noida",
+      "destination": "/projects/gaurs-sector-150-noida",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-gaurs-sector-150-noida/",
+      "destination": "/projects/gaurs-sector-150-noida",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-gyc-galleria-at-gaur-yamuna-city",
+      "destination": "/projects/gyc-galleria-at-gaur-yamuna-city",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gaur-gyc-galleria-at-gaur-yamuna-city/",
+      "destination": "/projects/gyc-galleria-at-gaur-yamuna-city",
+      "permanent": true
     }
   ],
   "headers": [

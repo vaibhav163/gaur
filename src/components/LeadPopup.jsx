@@ -109,6 +109,7 @@ export default function LeadPopup() {
       else if (intent === "Floor Plans") bits.push("Please share the floor plans.");
       else if (intent === "Brochure") bits.push("Please share the project brochure.");
       else if (intent === "Site Visit") bits.push("Please book a site visit.");
+      else if (intent === "Location") bits.push("Please share the exact project location and directions.");
     }
     bits.push("Consent: Yes — call/SMS/email/WhatsApp.");
     const payload = {
@@ -191,7 +192,7 @@ export default function LeadPopup() {
               {errors.phone && <span className="field-err" data-err="phone">{errors.phone}</span>}
             </label>
             <button className="leadpop-submit" type="submit" disabled={sending}>
-              {sending ? "Sending…" : intent === "Floor Plans" ? "Send Me Floor Plans" : "Request Callback"}
+              {sending ? "Sending…" : intent === "Floor Plans" ? "Send Me Floor Plans" : intent === "Location" ? "Send Location Details" : "Request Callback"}
             </button>
             <p className="fineprint">
               Prefer talking? Call{" "}
