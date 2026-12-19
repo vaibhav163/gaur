@@ -1,0 +1,299 @@
+/* Gaurs homepage — coded rebuild of user design references, 2026-12-19.
+   White + deep green (#4d7c0f buttons, #14532d footer) design system. */
+.gh{ --g:#4d7c0f; --g-dark:#365314; --g-deep:#0c3b21; --ink2:#1a2b12; --mut2:#55624c; --line2:#e3ead6; background:#fff; color:var(--ink2); }
+.gh-wrap{ max-width:1280px; margin:0 auto; padding-inline:24px; }
+.gh h1,.gh h2,.gh h3{ font-family:"Fraunces",Georgia,serif; color:var(--ink2); }
+.gh h2 em,.gh h1 em{ font-style:normal; color:var(--g); }
+.gh-kicker{ text-transform:uppercase; letter-spacing:.22em; font-size:.78rem; font-weight:800; color:var(--mut2); margin-bottom:10px; }
+.gh-btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--g); color:#fff; border:1.5px solid var(--g); border-radius:10px; padding:11px 18px; font-weight:700; font-size:.95rem; text-decoration:none; cursor:pointer; }
+.gh-btn:hover{ background:var(--g-dark); }
+.gh-btn.ghost{ background:#fff; color:var(--ink2); border-color:#b9c9a3; }
+.gh-btn.ghost:hover{ border-color:var(--g); color:var(--g-dark); }
+.gh-btn.big{ padding:14px 26px; font-size:1rem; border-radius:12px; }
+.gh-btn.block{ display:flex; width:100%; margin-top:auto; }
+
+.gh-hero{ background:linear-gradient(180deg,#f4f9ec 0%,#fff 78%); padding:44px 0 8px; overflow:hidden; }
+.gh-hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:28px; align-items:center; }
+.gh-hero h1{ font-size:clamp(2.1rem,4.4vw,3.6rem); line-height:1.12; margin-bottom:18px; }
+.gh-hero-sub{ font-size:1.08rem; color:var(--mut2); max-width:52ch; margin-bottom:26px; }
+.gh-hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+.gh-hero-photo img{ width:100%; height:430px; object-fit:cover; border-radius:18px; }
+.gh-search{ display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:0; background:#fff; border:1px solid var(--line2); border-radius:16px; box-shadow:0 14px 34px rgba(54,83,20,.13); padding:16px; margin-top:26px; align-items:end; }
+.gh-search label{ display:grid; gap:3px; padding-inline:18px; border-right:1px solid var(--line2); min-width:0; }
+.gh-search label:first-child{ padding-left:6px; }
+.gh-search label span{ font-weight:800; font-size:.92rem; }
+.gh-search select{ border:0; background:transparent; font:inherit; color:var(--mut2); padding:2px 0; width:100%; min-width:0; }
+.gh-search .gh-btn{ margin-left:16px; }
+.gh-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; padding:30px 6px 34px; }
+.gh-stats div{ border-right:1px solid var(--line2); padding-right:14px; min-width:0; }
+.gh-stats div:last-child{ border-right:0; }
+.gh-stats b{ display:block; font-size:1.55rem; color:var(--ink2); overflow-wrap:break-word; }
+.gh-stats span{ color:var(--mut2); font-size:.92rem; }
+.gh-stats.band{ background:#f4f9ec; border-radius:16px; padding:26px; margin-top:34px; }
+
+.gh-section{ padding:64px 0; background:#fff; }
+.gh-section.tint{ background:linear-gradient(180deg,#fbfdf7,#f4f9ec); }
+.gh-sec-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:30px; }
+.gh-sec-head.center{ justify-content:center; text-align:center; }
+.gh-sec-head.center .gh-sec-sub{ margin-inline:auto; }
+.gh-sec-head h2{ font-size:clamp(1.7rem,3.2vw,2.6rem); line-height:1.18; }
+.gh-sec-sub{ color:var(--mut2); margin-top:10px; max-width:72ch; }
+.gh-sec-link{ color:var(--g); font-weight:800; text-decoration:none; white-space:nowrap; border-bottom:2px solid var(--g); padding-bottom:3px; }
+
+.gh-tabs{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:26px; }
+.gh-tabs button{ border:1.5px solid var(--line2); background:#fff; border-radius:999px; padding:10px 22px; font-weight:700; color:var(--ink2); }
+.gh-tabs button.active{ background:var(--g); border-color:var(--g); color:#fff; }
+
+.gh-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+.gh-grid.three{ grid-template-columns:repeat(3,1fr); }
+.gh-card{ background:#fff; border:1px solid var(--line2); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 8px 22px rgba(54,83,20,.07); min-width:0; }
+.gh-card-media{ position:relative; display:block; }
+.gh-card-media img{ width:100%; height:200px; object-fit:cover; }
+.gh-badge{ position:absolute; top:14px; left:14px; background:#e9f6d8; color:var(--g-dark); font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:6px 12px; border-radius:999px; }
+.gh-card-body{ padding:18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+.gh-card-body h3{ font-size:1.28rem; line-height:1.25; }
+.gh-card-body h3 a{ color:var(--ink2); text-decoration:none; }
+.gh-card-loc{ color:var(--mut2); font-size:.92rem; }
+.gh-card-conf{ font-weight:700; font-size:.92rem; }
+.gh-card-desc{ color:var(--mut2); font-size:.94rem; }
+.gh-card-price{ font-size:.92rem; color:var(--mut2); }
+.gh-card-price button{ background:none; border:0; padding:0; color:var(--g); font-weight:800; text-decoration:underline; cursor:pointer; font:inherit; }
+.gh-card-actions{ display:flex; gap:10px; margin-top:auto; padding-top:8px; }
+.gh-card-actions .gh-btn{ flex:1; padding:11px 8px; font-size:.9rem; white-space:nowrap; }
+
+.gh-split{ display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; }
+.gh-split-photo img{ width:100%; height:520px; object-fit:cover; border-radius:18px; }
+.gh-split-photo.tall img{ height:100%; min-height:420px; }
+.gh-why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:28px; }
+.gh-why-card{ border:1px solid var(--line2); border-radius:14px; padding:20px 14px; text-align:center; background:#fff; }
+.gh-why-card b{ display:block; font-size:1.25rem; margin-bottom:5px; }
+.gh-why-card span{ color:var(--mut2); font-size:.88rem; }
+
+.gh-commercial{ display:grid; grid-template-columns:3fr 1fr; gap:22px; align-items:stretch; }
+.gh-side-panel{ background:#eef6df; border-radius:16px; padding:26px 24px; display:flex; flex-direction:column; gap:20px; }
+.gh-side-panel b{ display:block; font-size:1.05rem; }
+.gh-side-panel span{ color:var(--mut2); font-size:.92rem; }
+.gh-side-panel .gh-btn{ margin-top:auto; }
+
+.gh-township{ display:grid; grid-template-columns:.85fr 2.4fr; gap:22px; align-items:stretch; }
+.gh-advantage{ display:flex; align-items:center; gap:26px; flex-wrap:wrap; background:#eef6df; border-radius:16px; padding:20px 26px; margin-top:26px; }
+.gh-advantage-label{ background:var(--g-deep); color:#fff; border-radius:12px; padding:14px 20px; }
+.gh-advantage span{ font-weight:700; }
+
+.gh-about-points{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px; }
+.gh-about-points span{ font-weight:800; border-right:1px solid var(--line2); padding-right:12px; }
+.gh-about-points span:last-child{ border-right:0; }
+
+.gh-faq{ display:grid; grid-template-columns:.85fr 1.6fr; gap:40px; background:#f4f9ec; border-radius:18px; padding:36px; margin-top:44px; }
+.gh-faq h2{ font-size:clamp(1.7rem,3vw,2.4rem); }
+.gh-faq h2 em{ font-style:normal; color:var(--g); }
+.gh-faq-list{ display:grid; gap:12px; align-content:start; }
+.gh-faq-list details{ background:#fff; border:1px solid var(--line2); border-radius:12px; padding:16px 20px; }
+.gh-faq-list summary{ font-weight:800; cursor:pointer; }
+.gh-faq-list p{ color:var(--mut2); margin-top:10px; }
+
+/* Header / footer in the same design (all pages) */
+.site-head{ background:#fff !important; color:var(--ink2,#1a2b12) !important; border-bottom:1px solid #e3ead6 !important; }
+.site-head .brand{ color:#1a2b12; }
+.site-head .brand-logo{ background:transparent; padding:0; height:44px; }
+.site-head .brand-name{ font-family:"Manrope",sans-serif; letter-spacing:.02em; font-size:1.35rem; font-weight:800; color:#1a2b12; }
+.site-head .brand-name em{ color:#4d7c0f; }
+.site-head .brand-sub{ color:#55624c; text-transform:none; letter-spacing:.04em; font-size:.78rem; }
+.site-head .main-nav a{ color:#1a2b12; }
+.site-head .main-nav a:hover{ background:#eef6df; }
+.site-head .main-nav a[aria-current="page"]{ color:#4d7c0f; border-bottom:2px solid #4d7c0f; border-radius:0; }
+.site-head .head-call{ background:#4d7c0f; color:#fff !important; border-radius:10px; padding:11px 18px; font-weight:800; text-decoration:none; display:inline-flex; gap:8px; align-items:center; white-space:nowrap; }
+.site-head .nav-toggle{ color:#1a2b12; border:1.5px solid #b9c9a3; background:#fff; border-radius:10px; padding:9px 14px; font-weight:800; }
+
+footer.gh-footer{ background:linear-gradient(180deg,#0c3b21,#072a17); color:#cfe3c2; }
+footer.gh-footer h3{ color:#fff; font-family:"Manrope",sans-serif; }
+footer.gh-footer a{ color:#cfe3c2; }
+footer.gh-footer a:hover{ color:#a3e635; }
+.gh-foot-brand{ font-family:"Fraunces",Georgia,serif; font-size:2rem; color:#fff; margin-bottom:14px; }
+.gh-foot-brand em{ font-style:normal; color:#84cc16; }
+.gh-foot-skyline{ width:100%; height:190px; object-fit:cover; object-position:bottom; display:block; margin-top:26px; }
+.gh-foot-bottom{ display:flex; gap:18px; flex-wrap:wrap; justify-content:center; padding:20px; border-top:1px solid rgba(255,255,255,.18); font-size:.92rem; }
+.gh-foot-enquire{ display:inline-flex; background:#65a30d; color:#fff !important; font-weight:800; border-radius:999px; padding:12px 24px; text-decoration:none; margin-top:14px; }
+footer.gh-footer .disclaimer{ color:#a9c79b; font-size:.85rem; padding-block:18px 6px; }
+
+@media (max-width:1100px){
+  .gh-grid{ grid-template-columns:repeat(2,1fr); }
+  .gh-grid.three{ grid-template-columns:repeat(2,1fr); }
+  .gh-commercial{ grid-template-columns:1fr; }
+  .gh-township{ grid-template-columns:1fr; }
+  .gh-split-photo.tall img{ min-height:280px; height:320px; }
+  .gh-search{ grid-template-columns:1fr 1fr; gap:14px; }
+  .gh-search label{ border-right:0; padding-inline:6px; }
+  .gh-search .gh-btn{ margin-left:0; }
+}
+@media (max-width:900px){
+  .gh-hero-grid,.gh-split{ grid-template-columns:1fr; }
+  .gh-hero-photo img{ height:300px; }
+  .gh-split-photo img{ height:340px; }
+  .gh-faq{ grid-template-columns:1fr; padding:26px 20px; }
+  .gh-stats{ grid-template-columns:1fr 1fr; }
+  .gh-about-points{ grid-template-columns:1fr 1fr; }
+  .gh-why-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:640px){
+  .gh-wrap{ padding-inline:16px; }
+  .gh-section{ padding:44px 0; }
+  .gh-grid,.gh-grid.three{ grid-template-columns:1fr; }
+  .gh-search{ grid-template-columns:1fr; }
+  .gh-hero{ padding-top:28px; }
+  .gh-hero h1{ font-size:2rem; }
+  .gh-hero-actions .gh-btn{ flex:1; }
+  .gh-sec-head{ flex-direction:column; align-items:flex-start; }
+  .gh-card-media img{ height:210px; }
+  .gh-stats b{ font-size:1.25rem; }
+  .site-head .brand-name{ font-size:1.05rem; }
+  .site-head .brand-sub{ display:block; font-size:.68rem; }
+  .site-head .brand-logo{ height:34px; }
+  .site-head .head-call{ padding:9px 12px; font-size:.85rem; }
+  .gh-foot-skyline{ height:120px; }
+}
+
+footer.gh-footer .foot-grid{ grid-template-columns:1.5fr 1fr 1.2fr 1fr 1.1fr; }
+@media (max-width:1100px){ footer.gh-footer .foot-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:640px){ footer.gh-footer .foot-grid{ grid-template-columns:1fr; } }
+.site-head .brand{ flex:0 0 auto; }
+.site-head .brand-text{ min-width:0; }
+.site-head .brand-name{ white-space:nowrap; }
+.site-head .brand-sub{ white-space:nowrap; font-size:.72rem; }
+.site-head .main-nav{ gap:2px; }
+.site-head .main-nav a{ font-size:.88rem; padding-inline:9px; white-space:nowrap; }
+@media (max-width:1240px){
+  .site-head .brand-logo{ display:none; }
+  .site-head .main-nav a{ padding-inline:7px; font-size:.84rem; }
+}
+@media (max-width:640px){
+  .site-head .brand-logo{ display:block; height:30px; }
+  .site-head .brand-sub{ display:none; }
+  .site-head .brand-name{ font-size:1rem; }
+  .site-head .head-call .call-label{ display:none; }
+  .site-head .head-call{ padding:9px 11px; }
+}
+@media (max-width:1150px){
+  .site-head .brand-sub{ display:none; }
+  .site-head .nav-toggle{ display:block; margin-left:auto; }
+  .site-head .main-nav{ display:none; position:absolute; top:100%; left:0; right:0; background:#fff; flex-direction:column; padding:10px 20px 16px; border-bottom:2px solid #4d7c0f; box-shadow:0 18px 30px rgba(54,83,20,.15); }
+  .site-head .main-nav.open{ display:flex; }
+  .site-head .head-in{ position:relative; }
+}
+@media (max-width:1400px){
+  .site-head .brand-logo{ display:none; }
+  .site-head .main-nav a{ font-size:.82rem; padding-inline:7px; }
+  .site-head .head-call{ padding:10px 14px; font-size:.9rem; }
+}
+@media (max-width:640px){ .site-head .brand-logo{ display:block; } }
+
+/* === Exact-reference pass 2026-12-19 (user correction): background-photo
+   sections are full-bleed backgrounds, not side images. === */
+.gh{overflow-x:clip}
+.gh-section{position:relative}
+.gh-kicker{display:flex;align-items:center;gap:14px}
+.gh-kicker::after{content:"";width:44px;height:2px;background:var(--g);display:inline-block}
+.gh-sec-head.center .gh-kicker{justify-content:center}
+.gh-sec-head.center .gh-kicker::before{content:"";width:44px;height:2px;background:var(--g)}
+
+/* Hero: full-bleed bg photo, text over light gradient, search overlaps */
+.gh-hero{position:relative;padding:0;background:#f7fbf0}
+.gh-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.gh-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,253,245,.97) 0%,rgba(250,253,245,.92) 34%,rgba(250,253,245,.45) 52%,rgba(250,253,245,0) 68%),linear-gradient(0deg,rgba(247,251,240,1) 0%,rgba(247,251,240,0) 26%)}
+.gh-hero .gh-wrap{position:relative;z-index:2}
+.gh-hero-grid{display:block;min-height:520px;padding-top:74px}
+.gh-hero-copy{max-width:640px}
+.gh-hero h1{font-size:clamp(2.4rem,4.6vw,3.9rem)}
+.gh-search{margin-top:-64px;position:relative;z-index:3;border-radius:18px;padding:20px 22px}
+.gh-stats{padding-bottom:40px}
+
+/* Cards closer to reference */
+.gh-card-media img{height:215px;display:block;background:#eef6df}
+.gh-badge{background:rgba(233,246,216,.95);border:1px solid #cfe3ae}
+.gh-card{border-radius:18px}
+
+/* Leaves decoration */
+.gh-leaves{position:absolute;pointer-events:none;z-index:1}
+.gh-leaves.tr{top:0;right:0;width:230px}
+.gh-decor .gh-wrap{position:relative;z-index:2}
+
+/* Why Choose: diagonal full-height bg right */
+.gh-why-sec{padding:0;overflow:hidden;background:#fff;min-height:640px;display:flex;align-items:center}
+.gh-why-bg{position:absolute;top:0;right:0;width:52%;height:100%;object-fit:cover;object-position:center;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+.gh-why-sec::before{content:"";position:absolute;top:0;right:0;width:52%;height:100%;background:#84cc16;clip-path:polygon(15.2% 0,16.4% 0,.8% 100%,0 100%);z-index:1}
+.gh-why-sec .gh-wrap{position:relative;z-index:2;width:100%;padding-block:64px}
+.gh-why-sec .gh-split{display:block}
+.gh-why-copy{max-width:62%}
+.gh-why-grid{grid-template-columns:repeat(3,1fr)}
+
+/* Commercial side panel slanted */
+.gh-side-panel{background:linear-gradient(160deg,#f2f9e4,#e6f3d2);clip-path:polygon(0 4%,100% 0,100% 100%,0 100%);border-radius:0;padding:44px 30px 30px}
+
+/* Township: villa photo left edge full-height, content offset right */
+.gh-town-sec{overflow:hidden;padding:64px 0 54px}
+.gh-villa-bg{position:absolute;left:0;bottom:0;width:27%;height:78%;object-fit:cover;object-position:center}
+.gh-town-wrap{position:relative;z-index:2}
+.gh-town-wrap .gh-sec-head,.gh-township,.gh-advantage{margin-left:26%}
+.gh-township{display:block}
+.gh-township .gh-grid.three{grid-template-columns:repeat(3,1fr)}
+
+/* About: bg photo right fading into white */
+.gh-about-sec{overflow:hidden;padding:64px 0 44px}
+.gh-about-bg{position:absolute;top:0;right:0;width:58%;height:72%;object-fit:cover;object-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.gh-about-sec .gh-wrap{position:relative;z-index:2}
+.gh-about-sec .gh-split{display:block}
+.gh-about-copy{max-width:56%}
+
+/* Find your next home: big rounded photo left, content right */
+.gh-find-sec{padding:54px 0}
+.gh-find-grid{display:grid;grid-template-columns:44% 1fr;gap:54px;align-items:center;max-width:1440px;margin:0 auto;padding-inline:18px}
+.gh-find-photo img{width:100%;height:640px;object-fit:cover;border-radius:34px;display:block}
+
+/* FAQ panel like reference */
+.gh-faq{background:linear-gradient(120deg,#eef6df 0%,#f7fbf0 45%,#fff 100%);border:1px solid var(--line2)}
+.gh-faq-list details{border-radius:14px;box-shadow:0 4px 14px rgba(54,83,20,.05)}
+
+/* Footer skyline strip */
+.gh-foot-skyline{height:210px;object-position:center bottom}
+
+@media (max-width:1100px){
+  .gh-why-copy,.gh-about-copy{max-width:100%}
+  .gh-why-bg,.gh-about-bg{opacity:.28;width:100%;clip-path:none;-webkit-mask-image:none;mask-image:none}
+  .gh-why-sec::before{display:none}
+  .gh-villa-bg{width:100%;height:300px;top:0;bottom:auto;opacity:.35}
+  .gh-town-wrap .gh-sec-head,.gh-township,.gh-advantage{margin-left:0}
+  .gh-find-grid{grid-template-columns:1fr;gap:30px;padding-inline:16px}
+  .gh-find-photo img{height:380px}
+}
+@media (max-width:900px){
+  .gh-hero-grid{min-height:460px;padding-top:44px}
+  .gh-hero::after{background:linear-gradient(90deg,rgba(250,253,245,.96),rgba(250,253,245,.78) 60%,rgba(250,253,245,.35)),linear-gradient(0deg,rgba(247,251,240,1),rgba(247,251,240,0) 30%)}
+  .gh-search{margin-top:-30px}
+  .gh-why-sec{min-height:0}
+}
+@media (max-width:640px){
+  .gh-hero-grid{min-height:430px}
+  .gh-hero h1{font-size:2.15rem}
+  .gh-leaves.tr{width:130px}
+  .gh-find-photo img{height:300px;border-radius:22px}
+  .gh-foot-skyline{height:130px}
+}
+
+/* header exact: wordmark only, title-case nav, deep green call pill */
+.site-head .brand-logo{display:none !important}
+.site-head .main-nav a{text-transform:none !important;letter-spacing:0}
+.site-head .head-call{background:#4d7c0f !important}
+.site-head .brand-name{font-size:1.5rem}
+.gh-hero-bg{height:calc(100% - 118px)}
+.gh-hero::after{height:calc(100% - 118px)}
+.gh-stats{position:relative;z-index:2}
+.gh-why-copy{max-width:57%}
+.gh-about-bg{width:54%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.gh-about-copy{max-width:52%}
+.gh-town-wrap .gh-sec-head h2{font-size:clamp(1.7rem,2.7vw,2.45rem)}
+@media (max-width:640px){.gh-hero-bg,.gh-hero::after{height:calc(100% - 210px)}}
+.gh-card-media{padding:0 !important;line-height:0}
+.gh-card-media img{margin:0 !important}
+.gh-card-media{height:215px;overflow:hidden;flex:0 0 auto}
+.gh-card-media img{height:100% !important;width:100%;object-fit:cover}
+@media (max-width:640px){.gh-card-media{height:210px}}
