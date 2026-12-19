@@ -8,7 +8,9 @@ import { OPEN_LEAD_EVENT } from "../lib/popup.js";
 import { useToast } from "./Toast.jsx";
 
 // Lead-capture popup — appears once per session, ~6 seconds after landing
-// on the home page, a project page or a city page. Submits through the
+// on the home page or a city page, and ~25 seconds after landing on a
+// project page (project pages have a hero enquiry form, so the popup
+// waits and lets that form show first). Submits through the
 // same lead pipeline as every other form on the site (EmailJS first,
 // WhatsApp fallback), preselecting the project on project pages.
 // Design v2 (2026-11-30, per user's reference): project photo header,
@@ -69,13 +71,14 @@ export default function LeadPopup() {
       seen = !!sessionStorage.getItem(SEEN_KEY);
     } catch (e) {}
     if (seen) return;
+    const delay = /^\/projects\/[a-z0-9-]+$/.test(pathname) ? 25000 : 6000;
     const t = setTimeout(() => {
       setProject(urlProject ? urlProject.slug : (PROJECTS[0] && PROJECTS[0].slug) || "general");
       setOpen(true);
       try {
         sessionStorage.setItem(SEEN_KEY, "1");
       } catch (e) {}
-    }, 6000);
+    }, delay);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);

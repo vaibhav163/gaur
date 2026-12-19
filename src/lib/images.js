@@ -50,7 +50,20 @@ export function displayHero(p) {
   if (p.hero && !GRAPHIC_HERO_SLUGS.has(p.slug)) return p.hero;
   if (p.gallery && p.gallery.length) return p.gallery[0];
   if (CARD_PHOTO_OVERRIDES[p.slug]) return CARD_PHOTO_OVERRIDES[p.slug];
-  return p.hero || "";
+  // No photograph of its own in the bundle (graphic "photo coming soon"
+  // hero, no gallery) — use a real Gaurs photo matched to the project
+  // kind instead of the placeholder graphic.
+  return fallbackPhoto(p);
+}
+
+// Real Gaurs photographs (homepage set) for projects without their own.
+export function fallbackPhoto(p) {
+  const n = ((p && p.name) || "").toLowerCase();
+  if (n.includes("villa")) return "/images/home-new/bg-villa.webp";
+  if (n.includes("plot")) return "/images/home-new/plots.webp";
+  if (p && p.type === "Township") return "/images/home-new/township.webp";
+  if (p && p.type === "Commercial") return "/images/home-new/hero-towers.webp";
+  return "/images/home-new/bg-hero.webp";
 }
 
 // Card / thumbnail image — same logic, preferring the prepared clean
