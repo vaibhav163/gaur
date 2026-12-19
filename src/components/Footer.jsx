@@ -13,6 +13,7 @@ export default function Footer() {
         <div className="wrap">
           <div className="foot-grid">
             <div>
+              <img className="gh-foot-logo" src={SITE.logo} alt="Gaurs — your own world" width="258" height="111" />
               <p className="gh-foot-brand">
                 Gaur Project<em>.in</em>
               </p>

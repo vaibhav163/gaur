@@ -25,9 +25,8 @@ function eligible(pathname) {
   return false;
 }
 
-// Projects whose hero is the branded "photo coming soon" graphic — the popup
-// skips the photo header for them (the graphic repeats the project name).
-const PLACEHOLDER_SLUGS = new Set(["16th-parkview-independent-floor", "32nd-parkview", "7th-parkview", "gaur-aero-mall", "gaur-chrysalis", "gaur-city", "gaur-city-arcade", "gaur-city-center", "gaur-city-galleria", "gaur-city-plaza", "gaur-lakeshore-villas-1st-a-parkview", "gaur-waterfront-plots-1st-b-parkview", "gaur-yamuna-city", "gaur-yamuna-city-krishnvilas", "gyc-galleria-at-gaur-yamuna-city", "lpw", "victorian-villas-6th-parkview"]);
+// cardPhoto() never returns a graphic/logo hero (see lib/images.js),
+// so the popup photo header is always a real or representative photo.
 
 export default function LeadPopup() {
   const { pathname } = useLocation();
@@ -61,7 +60,7 @@ export default function LeadPopup() {
   const slugMatch = pathname.match(/^\/projects\/([a-z0-9-]+)$/);
   const urlProject = slugMatch ? projectBySlug(slugMatch[1]) : null;
   const sel = projectBySlug(project);
-  const heroImg = sel && !PLACEHOLDER_SLUGS.has(sel.slug) ? cardPhoto(sel) : "";
+  const heroImg = sel ? cardPhoto(sel) : "";
   const heading = sel ? sel.name : "Gaurs Group Projects";
 
   useEffect(() => {

@@ -11,12 +11,9 @@ export default function Header() {
     <header className="site-head">
       <div className="wrap head-in">
         <Link className="brand" to="/" aria-label="Gaurs Projects — home" onClick={close}>
-          <img className="brand-logo" src={SITE.logo} alt="Gaurs Group logo" width="120" height="38" />
+          <img className="brand-logo" src={SITE.logo} alt="Gaurs — your own world" width="258" height="111" />
           <span className="brand-text">
-            <span className="brand-name">
-              GAUR <em>PROJECTS</em>
-            </span>
-            <span className="brand-sub">Residential | Commercial | Township</span>
+            <span className="brand-sub">Authorized Channel Partner</span>
           </span>
         </Link>
         <button

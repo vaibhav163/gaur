@@ -6,7 +6,7 @@ import Seo from "../components/Seo.jsx";
 import { useToast } from "../components/Toast.jsx";
 import { SITE } from "../config.js";
 import { PROJECTS, projectBySlug, relatedProjects, waLink } from "../data/projects.js";
-import { cardPhoto, displayHero } from "../lib/images.js";
+import { cardPhoto, displayHero, hasOwnPhoto, ownPhotos } from "../lib/images.js";
 import { submitLead, validName, validPhone } from "../lib/lead.js";
 import { openLeadPopup } from "../lib/popup.js";
 import { track } from "../lib/tracking.js";
@@ -142,10 +142,11 @@ export default function ProjectDetail() {
   if (!p) return <NotFound />;
 
   const loc = projectLocLine(p);
+  const configLabel = short(((p.config || "").match(/\d[\d&,\/\s]*BHK(?:\s+(?:Luxury|Independent|Commercial))?\s*(?:Residences|Apartments|Villas|Units|Homes|Flats)?/i) ||
+    [(p.config || p.type).split(/—|;/)[0]])[0].trim(), 42);
   const isYamuna = p.slug === "gaur-yamuna-city";
   const heroImg = isYamuna ? GEN.lake : displayHero(p);
-  const ownGallery = [displayHero(p), ...(p.gallery || [])].filter(Boolean)
-    .filter((v, i, a) => a.indexOf(v) === i);
+  const ownGallery = ownPhotos(p);
   const related = relatedProjects(p, 3);
   const cityCount = PROJECTS.filter((x) => x.city === p.city).length;
   const reraLabel = p.rera || p.reraNote || "Verify before booking";
@@ -161,7 +162,7 @@ export default function ProjectDetail() {
   });
   const hlFill = [
     { icon: "pin", title: "Prime Location", sub: loc },
-    { icon: "building", title: p.config || p.type + " Project", sub: [p.type, p.status].filter(Boolean).join(" · ") + " by Gaurs Group" },
+    { icon: "building", title: configLabel, sub: [p.type, p.status].filter(Boolean).join(" · ") + " by Gaurs Group" },
     { icon: "shield", title: "RERA Transparency", sub: p.rera ? "RERA " + p.rera : "Registration status shared plainly — verify before booking" },
     { icon: "leaf", title: "Green Surroundings", sub: "Landscaped, family-friendly community living" },
     { icon: "key", title: "Guided Site Visit", sub: "Free visit assistance from our channel-partner desk" },
@@ -174,7 +175,7 @@ export default function ProjectDetail() {
     ? [["Apartments", "Residential Apartments"], ["Villas", "Independent Villas"],
        ["Plots", "Residential Plots"], ["Commercial", "Shops & Retail"]]
         .map(([t, c]) => ({ type: t, config: c, size: "On Request" }))
-    : [{ type: p.type, config: p.config || p.type + " units", size: sizeMatch ? short(sizeMatch[0], 44) : "On Request" }];
+    : [{ type: p.type, config: configLabel, size: sizeMatch ? short(sizeMatch[0], 44) : "On Request" }];
 
   const amen = (p.amenities || []).slice(0, 8);
   const amenCards = amen.length ? amen : hlFill.slice(0, 4).map((x) => x.title);
@@ -186,7 +187,7 @@ export default function ProjectDetail() {
   ];
   const galFill = [GEN.lake, "/images/home-new/hero-towers.webp", GEN.pool, GEN.sports, "/images/home-new/bg-villa.webp"];
   const gallery = [...(isYamuna ? [GEN.lake] : ownGallery), ...galFill].filter((v, i, a) => a.indexOf(v) === i).slice(0, 5);
-  const ownCount = isYamuna ? 0 : Math.min(ownGallery.length, gallery.length);
+  const ownCount = isYamuna || !hasOwnPhoto(p) ? 0 : Math.min(ownGallery.length, gallery.length);
 
   const locCards = (p.locationAdvantages || []).slice(0, 6).map((l) => {
     const m = l.match(/([\d.]+\s*(?:km|mins?|minutes?))/i);
@@ -242,7 +243,7 @@ export default function ProjectDetail() {
   const interests = priceRows.map((r) => r.type).concat(["Site Visit", "Price List", "Brochure"]);
   const heroChips = isYamuna
     ? [["building", "~250 Acres", "Township"], ["leaf", "9 Acre", "Yamuna Lake Park"], ["book", "Gaurs International", "School"]]
-    : [["building", p.config || p.type, "Configuration"], ["key", p.status || p.type, "Status"],
+    : [["building", configLabel, p.type], ["key", p.status || p.type, "Status"],
        ["shield", p.rera ? "RERA Registered" : "RERA", p.rera || "Verify before booking"]];
   const planRow = priceRows[Math.min(planTab, priceRows.length - 1)];
 
@@ -298,7 +299,7 @@ export default function ProjectDetail() {
           </div>
           <div className="pr-facts-strip">
             <div><AmenIcon name="pin" size={26} /><span><small>Location</small><b>{loc}</b></span></div>
-            <div><AmenIcon name="grid" size={26} /><span><small>Configuration</small><b>{p.config || p.type}</b></span></div>
+            <div><AmenIcon name="grid" size={26} /><span><small>Configuration</small><b>{configLabel}</b></span></div>
             <div><AmenIcon name="building" size={26} /><span><small>Property Options</small><b>{priceRows.map((r) => r.type).join(", ")}</b></span></div>
             <div><AmenIcon name="shield" size={26} /><span><small>RERA Status</small><b>{reraLabel}</b></span></div>
             <button type="button" className="pr-btn solid" onClick={popup("Price List")}>Get Project Details →</button>
@@ -498,7 +499,7 @@ export default function ProjectDetail() {
             <div className="pr-why-rows">
               {[
                 ["pin", "Prime Location", "Strategic advantage at " + loc + "."],
-                ["building", p.config || p.type + " Project", "Configurations as published" + (p.status ? " — currently " + p.status.toLowerCase() : "") + "."],
+                ["building", configLabel, "Configurations as published" + (p.status ? " — currently " + p.status.toLowerCase() : "") + "."],
                 ["leaf", "Modern Lifestyle", "Thoughtful amenities for comfortable, active living."],
                 ["shield", "RERA Transparency", p.rera ? "RERA " + p.rera + " — verify on the state portal." : "Registration status shared plainly — verify before booking."],
               ].map(([icon, t, s], i) => (
