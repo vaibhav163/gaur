@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import AmenIcon, { PhoneIcon, iconNameFor } from "../components/AmenIcon.jsx";
 import { projectLocLine } from "../components/ProjectCard.jsx";
 import Seo from "../components/Seo.jsx";
@@ -140,6 +140,10 @@ export default function ProjectDetail() {
   }, [p]);
   useEffect(() => { setLb(null); setPlanTab(0); }, [slug]);
   if (!p) return <NotFound />;
+  // Alias slug (e.g. gaur-aero-heights): send to the canonical URL
+  // so there is one indexable URL per project (sitemap/canonical
+  // already use p.slug). Server-side 301 lives in vercel.json.
+  if (p.slug !== slug) return <Navigate to={"/projects/" + p.slug} replace />;
 
   const loc = projectLocLine(p);
   const configLabel = short(((p.config || "").match(/\d[\d&,\/\s]*BHK(?:\s+(?:Luxury|Independent|Commercial))?\s*(?:Residences|Apartments|Villas|Units|Homes|Flats)?/i) ||
@@ -381,27 +385,14 @@ export default function ProjectDetail() {
                   </button>
                 ))}
               </div>
-              <div className="pr-plan-cards">
-                {(p.plans && p.plans.length ? p.plans.slice(0, 2) : [null, null]).map((src, i) => (
-                  <div className="pr-plan-card" key={i}>
-                    {src ? (
-                      <button type="button" className="pr-plan-img" onClick={() => openLb(p.plans, i)}
-                        aria-label={"View floor plan " + (i + 1) + " larger"}>
-                        <img src={src} alt={p.name + " floor plan " + (i + 1)} loading="eager" width="700" height="520" />
-                      </button>
-                    ) : (
-                      <div className="pr-plan-img pr-plan-req"><AmenIcon name="grid" size={44} /><span>Plan shared on request</span></div>
-                    )}
-                    <h3>{planRow.config}</h3>
-                    <ul>
-                      <li><AmenIcon name="grid" size={15} /> {planRow.size === "On Request" ? "Size on request" : planRow.size}</li>
-                      <li><AmenIcon name="pin" size={15} /> {loc}</li>
-                      <li><AmenIcon name="tag" size={15} /> Price {priceLabel}</li>
-                      <li><AmenIcon name="key" size={15} /> {p.status || "Enquire for status"}</li>
-                    </ul>
-                  </div>
-                ))}
-              </div>
+              <button type="button" className="pr-plan-blur" onClick={popup("Floor Plans")}
+                aria-label={"View floor plans of " + p.name + " — opens enquiry form"}>
+                <img src="/images/gen/floor-plan-3bhk.webp" alt="" aria-hidden="true" loading="eager" width="1200" height="900" />
+                <span className="pr-plan-lock"><AmenIcon name="key" size={26} />
+                  <b>Tap to View Floor Plan</b>
+                  <small>Representative 3 BHK layout preview — actual {p.name} plans shared on enquiry</small>
+                </span>
+              </button>
               <div className="pr-cta-row">
                 <button type="button" className="pr-btn solid" onClick={popup("Floor Plans")}>Download Floor Plans</button>
                 <button type="button" className="pr-btn outline" onClick={popup("Brochure")}>Download Master Plan</button>
@@ -459,11 +450,6 @@ export default function ProjectDetail() {
             ["key", "Site Visit", "Assistance from our desk"],
             ["phone", SITE.phoneDisplay, "Call for directions"],
           ]} />
-          <div className="pr-map">
-            <iframe title={"Map — " + p.name + ", " + loc} loading="lazy"
-              src={"https://www.google.com/maps?q=" + encodeURIComponent(p.name + ", " + loc) + "&output=embed"}
-              referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-          </div>
         </section>
 
         <section className="pr-sec pr-split-sec">

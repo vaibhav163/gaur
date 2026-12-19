@@ -157,8 +157,6 @@
 .pr-loc-photo{position:relative}
 .pr-pin-badge{left:50%;transform:translateX(-50%);bottom:26px;background:#fff;color:var(--pr-deep);
   box-shadow:0 14px 34px rgba(12,59,33,.25)}
-.pr-map{margin-top:26px;border-radius:22px;overflow:hidden;border:1px solid var(--pr-line)}
-.pr-map iframe{width:100%;height:360px;border:0;display:block}
 
 /* split highlights / why / amenities8 / about */
 .pr-split-sec{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:40px;align-items:center}
@@ -300,4 +298,55 @@ html,body{overflow-x:clip}
   .pr-hero h1{font-size:2.15rem}
   .prx h2{font-size:1.65rem}
   .pr-btn{padding:14px 20px}
+}
+
+/* === Word-break cosmetic fix 2026-12-19 (live check mobile:
+   RERA number split mid-number, 'RERA Registered' and
+   'Gaurs International School' breaking mid-word).
+   Root cause: overflow-wrap:anywhere shrinks min-content to
+   one character, so flex/grid cards squeeze text mid-word
+   instead of wrapping at spaces. Use break-word (wrap at
+   spaces first; break a word only if it alone cannot fit),
+   and keep the RERA number itself unbroken at a smaller size
+   in the hero chip / facts strip / trust strip. === */
+.pr-chip b,.pr-chip span,.pr-facts-strip b,.pr-strip-item b,
+.pr-strip-item small,.pr-loc-card b,.pr-hl-card b,.pr-hl-card small,
+.prx h1,.prx h2,.pr-lead,.pr-faq-item summary{
+  overflow-wrap:break-word;word-break:normal}
+.pr-loc-card svg{flex:none}
+.pr-loc-card .pr-dist{flex:none}
+.pr-hero-chips .pr-chip:nth-child(3) span,
+.pr-facts-strip>div:nth-child(4) b,
+.pr-strip-item:nth-child(2) small{
+  white-space:nowrap;letter-spacing:-.01em}
+@media (max-width:640px){
+  .pr-hero-chips .pr-chip:nth-child(3) span{font-size:.78rem}
+  .pr-facts-strip>div:nth-child(4) b{font-size:.86rem}
+  .pr-strip-item:nth-child(2) small{font-size:.8rem}
+  .pr-loc-card{gap:12px;padding:14px}
+  .pr-loc-card b{font-size:.95rem}
+  .pr-dist{padding-left:10px;font-size:.9rem}
+}
+
+/* blurred floor-plan preview — click opens lead popup */
+.pr-plan-blur{position:relative;display:block;width:100%;border:1px solid var(--pr-line);padding:0;
+  border-radius:20px;overflow:hidden;cursor:pointer;background:#f7f5ee;text-align:center}
+.pr-plan-blur img{width:100%;height:420px;object-fit:cover;display:block;
+  filter:blur(5px) saturate(.85);transform:scale(1.06)}
+.pr-plan-lock{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;
+  padding:24px;background:rgba(244,248,236,.18);color:var(--pr-deep)}
+.pr-plan-lock svg{background:var(--pr-green);color:#fff;border-radius:50%;padding:13px;width:52px;height:52px;box-sizing:border-box}
+.pr-plan-lock b{font-size:1.35rem;background:rgba(255,255,255,.92);padding:8px 20px;border-radius:999px}
+.pr-plan-lock small{font-weight:700;color:var(--pr-deep);background:rgba(255,255,255,.85);
+  padding:5px 14px;border-radius:999px;max-width:92%}
+@media (max-width:640px){.pr-plan-blur img{height:300px}.pr-plan-lock b{font-size:1.1rem}}
+@media (max-width:640px){
+  /* hero chips: 3rd chip (RERA number / school name) gets the
+     extra width so its longest word/number fits unbroken;
+     config + status chips wrap at spaces instead. */
+  .pr-hero-chips{gap:10px}
+  .pr-chip{flex:1 1 88px;padding:13px 10px}
+  .pr-hero-chips .pr-chip:nth-child(3){flex:1.4 1 118px;min-width:min-content}
+  .pr-chip b{font-size:.88rem}
+  .pr-hero-chips .pr-chip:nth-child(3) span{font-size:.76rem}
 }

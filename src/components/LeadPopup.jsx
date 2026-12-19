@@ -7,15 +7,11 @@ import { submitLead, validName, validPhone } from "../lib/lead.js";
 import { OPEN_LEAD_EVENT } from "../lib/popup.js";
 import { useToast } from "./Toast.jsx";
 
-// Lead-capture popup — appears once per session, ~6 seconds after landing
-// on the home page or a city page, and ~25 seconds after landing on a
-// project page (project pages have a hero enquiry form, so the popup
-// waits and lets that form show first). Submits through the
-// same lead pipeline as every other form on the site (EmailJS first,
-// WhatsApp fallback), preselecting the project on project pages.
-// Design v2 (2026-11-30, per user's reference): project photo header,
-// project name as the heading, two-column fields (name / mobile with
-// +91 chip, email / message), pre-ticked consent line, rust Submit.
+// Minimalist lead popup (Arihant-style, user's order 2026-12-19):
+// photo header + Project + Name + Mobile + one button. Appears once
+// per session, ~6s on home/city pages, ~25s on project pages (hero
+// form shows first). Project preselected on project pages, selectable
+// elsewhere; project name goes in the enquiry email subject/body.
 const SEEN_KEY = "leadpop-seen";
 
 function eligible(pathname) {
@@ -25,32 +21,12 @@ function eligible(pathname) {
   return false;
 }
 
-// cardPhoto() never returns a graphic/logo hero (see lib/images.js),
-// so the popup photo header is always a real or representative photo.
-
 export default function LeadPopup() {
   const { pathname } = useLocation();
   const toast = useToast();
-  // Mobile (≤860px) gets the compact popup: photo header, project name,
-  // name + mobile only (plus consent and Submit). Email, message and the
-  // project dropdown stay desktop-only; the project itself still comes
-  // from the page / programmatic opener exactly as on desktop.
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(max-width: 860px)").matches
-  );
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 860px)");
-    const onChange = (e) => setIsMobile(e.matches);
-    setIsMobile(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [consent, setConsent] = useState(true);
   const [project, setProject] = useState("");
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
@@ -89,11 +65,11 @@ export default function LeadPopup() {
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open ]);
+  }, [open]);
 
-  // Programmatic open — "Get price list" / "Get floor plans" /
-  // "Download brochure" buttons anywhere on the site dispatch
-  // OPEN_LEAD_EVENT with the project slug and the visitor's intent.
+  // Programmatic open — "Get price list" / floor-plan preview /
+  // "Download brochure" buttons dispatch OPEN_LEAD_EVENT with the
+  // project slug and the visitor's intent.
   useEffect(() => {
     const handler = (e) => {
       const { slug, intent: newIntent } = e.detail || {};
@@ -118,9 +94,6 @@ export default function LeadPopup() {
     const errs = {};
     if (!validName(name)) errs.name = "Please enter your name.";
     if (!validPhone(phone)) errs.phone = "Enter a valid 10-digit mobile number.";
-    if (!isMobile && email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
-      errs.email = "Enter a valid email address.";
-    if (!consent) errs.consent = "Please tick the consent box so we can contact you.";
     setErrors(errs);
     if (Object.keys(errs).length) {
       toast("Please fix the highlighted fields and try again.", "err");
@@ -129,17 +102,14 @@ export default function LeadPopup() {
     const projectName = (projectBySlug(project) || {}).name || "General enquiry";
     const source =
       pathname === "/" ? "homepage popup" : urlProject ? "project page popup (" + urlProject.name + ")" : "city page popup";
-    const bits = ["Enquiry via " + source + "."];
+    const bits = ["Enquiry via " + source + ".", "Project: " + projectName + "."];
     if (intent) {
       bits.push("Intent: " + intent + " for " + projectName + ".");
-      if (!message.trim()) {
-        if (intent === "Price List") bits.push("Please share the current price list.");
-        else if (intent === "Floor Plans") bits.push("Please share the floor plans.");
-        else if (intent === "Brochure") bits.push("Please share the project brochure.");
-      }
+      if (intent === "Price List") bits.push("Please share the current price list.");
+      else if (intent === "Floor Plans") bits.push("Please share the floor plans.");
+      else if (intent === "Brochure") bits.push("Please share the project brochure.");
+      else if (intent === "Site Visit") bits.push("Please book a site visit.");
     }
-    if (message.trim()) bits.push(message.trim());
-    if (email.trim()) bits.push("Email: " + email.trim());
     bits.push("Consent: Yes — call/SMS/email/WhatsApp.");
     const payload = {
       name: name.trim(),
@@ -153,16 +123,23 @@ export default function LeadPopup() {
     const sent = await submitLead(payload, project, toast);
     setSending(false);
     if (sent) {
-      // Brochure intent: keep the popup open and offer the info-sheet
-      // download now that the lead has been captured.
       if (intent === "Brochure" && projectBySlug(project)) setBrochureReady(project);
       else setOpen(false);
     }
   }
 
+  const sub =
+    intent === "Floor Plans"
+      ? "Share your details — we'll send the floor plans of " + heading + "."
+      : intent === "Price List"
+        ? "Share your details — we'll send the price list of " + heading + "."
+        : intent === "Brochure"
+          ? "Share your details — the brochure opens right after."
+          : "Get price, floor plans and site-visit details.";
+
   return (
     <div className="leadpop-overlay" onClick={() => setOpen(false)} role="presentation">
-      <div className={"leadpop-wrap leadpop-v2" + (isMobile ? " leadpop-compact" : "")}>
+      <div className="leadpop-wrap leadpop-min">
         <button type="button" className="leadpop-close" aria-label="Close popup" onClick={() => setOpen(false)}>
           ×
         </button>
@@ -172,157 +149,55 @@ export default function LeadPopup() {
           </div>
         )}
         {brochureReady ? (
-          <div className="leadpop-form leadpop-done" role="dialog" aria-modal="true" aria-label="Brochure ready">
+          <div className="leadpop-form leadpop-done" role="dialog" aria-modal="true" aria-label="Brochure ready"
+            onClick={(e) => e.stopPropagation()}>
             <h2 className="serif">{heading}</h2>
-            <p className="leadpop-sub">
-              Thank you — your enquiry is with our desk. Your project info sheet is ready:
-            </p>
-            <a
-              className="leadpop-submit leadpop-download"
-              href={"/brochures/" + brochureReady + ".pdf"}
-              download
-              onClick={(e) => e.stopPropagation()}
-            >
+            <p className="leadpop-sub">Thank you — your project info sheet is ready:</p>
+            <a className="leadpop-submit leadpop-download" href={"/brochures/" + brochureReady + ".pdf"} download>
               Download brochure (PDF)
             </a>
             <button type="button" className="leadpop-submit leadpop-done-close" onClick={() => setOpen(false)}>
               Done
             </button>
-            <p className="fineprint">
-              Prefer talking? Call{" "}
-              <a href={"tel:+" + SITE.phoneIntl} data-track="call_click">
-                {SITE.phoneDisplay}
-              </a>
-              . No spam, ever.
-            </p>
           </div>
         ) : (
-        <form
-          className="enquiry leadpop-form"
-          noValidate
-          onSubmit={onSubmit}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Enquire now"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <h2 className="serif">{heading}</h2>
-          <p className="leadpop-sub">
-            {intent === "Price List"
-              ? "Get the current price list for this project — our desk will call you back."
-              : intent === "Floor Plans"
-                ? "Get the floor plans for this project — our desk will call you back."
-                : intent === "Brochure"
-                  ? "Tell us where to reach you — the brochure download opens right after."
-                  : "Find your dream home today with our expert assistance."}
-          </p>
-          {!isMobile && (
+          <form className="enquiry leadpop-form" noValidate onSubmit={onSubmit} role="dialog"
+            aria-modal="true" aria-label="Enquire now" onClick={(e) => e.stopPropagation()}>
+            <h2 className="serif">{heading}</h2>
+            <p className="leadpop-sub">{sub}</p>
             <label>
-              Project of Interest
+              Project
               <select name="project" value={project} onChange={(e) => setProject(e.target.value)}>
                 {PROJECTS.map((p) => (
-                  <option key={p.slug} value={p.slug}>
-                    {p.name} — {p.location}
-                  </option>
+                  <option key={p.slug} value={p.slug}>{p.name}</option>
                 ))}
                 <option value="general">General enquiry — help me choose</option>
               </select>
             </label>
-          )}
-          <div className="leadpop-grid">
             <label>
               Your Name
-              <input
-                type="text"
-                name="name"
-                autoComplete="name"
-                placeholder="Your name"
-                value={name}
-                aria-invalid={String(!!errors.name)}
-                onChange={(e) => setName(e.target.value)}
-              />
-              {errors.name && (
-                <span className="field-err" data-err="name">
-                  {errors.name}
-                </span>
-              )}
+              <input type="text" name="name" autoComplete="name" placeholder="Your name" value={name}
+                aria-invalid={String(!!errors.name)} onChange={(e) => setName(e.target.value)} />
+              {errors.name && <span className="field-err" data-err="name">{errors.name}</span>}
             </label>
             <label>
-              Your Mobile Number
+              Mobile Number
               <span className="leadpop-phone">
                 <span className="leadpop-cc">+91</span>
-                <input
-                  type="tel"
-                  name="phone"
-                  autoComplete="tel"
-                  inputMode="tel"
-                  placeholder="10-digit mobile number"
-                  value={phone}
-                  aria-invalid={String(!!errors.phone)}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
+                <input type="tel" name="phone" autoComplete="tel" inputMode="tel"
+                  placeholder="10-digit mobile number" value={phone}
+                  aria-invalid={String(!!errors.phone)} onChange={(e) => setPhone(e.target.value)} />
               </span>
-              {errors.phone && (
-                <span className="field-err" data-err="phone">
-                  {errors.phone}
-                </span>
-              )}
+              {errors.phone && <span className="field-err" data-err="phone">{errors.phone}</span>}
             </label>
-            {!isMobile && (
-              <label>
-                Your Email Address
-                <input
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  aria-invalid={String(!!errors.email)}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-                {errors.email && (
-                  <span className="field-err" data-err="email">
-                    {errors.email}
-                  </span>
-                )}
-              </label>
-            )}
-            {!isMobile && (
-              <label>
-                Message
-                <input
-                  type="text"
-                  name="message"
-                  placeholder="I am interested in…"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                />
-              </label>
-            )}
-          </div>
-          <label className="leadpop-consent">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-            <span>
-              I authorize company representatives to Call, SMS, Email or WhatsApp me about its products and offers.
-              This consent overrides any registration for DNC/NDNC.
-            </span>
-          </label>
-          {errors.consent && (
-            <span className="field-err" data-err="consent">
-              {errors.consent}
-            </span>
-          )}
-          <button className="leadpop-submit" type="submit" disabled={sending}>
-            {sending ? "Sending…" : "Submit"}
-          </button>
-          <p className="fineprint">
-            Prefer talking? Call{" "}
-            <a href={"tel:+" + SITE.phoneIntl} data-track="call_click">
-              {SITE.phoneDisplay}
-            </a>
-            . No spam, ever.
-          </p>
-        </form>
+            <button className="leadpop-submit" type="submit" disabled={sending}>
+              {sending ? "Sending…" : intent === "Floor Plans" ? "Send Me Floor Plans" : "Request Callback"}
+            </button>
+            <p className="fineprint">
+              Prefer talking? Call{" "}
+              <a href={"tel:+" + SITE.phoneIntl} data-track="call_click">{SITE.phoneDisplay}</a>. No spam, ever.
+            </p>
+          </form>
         )}
       </div>
     </div>

@@ -543,3 +543,30 @@
 .blog-table th{ color:var(--ink); width:38%; background:var(--gold-soft); }
 .blog-table td{ color:var(--muted); }
 .blog-table tr:last-child th,.blog-table tr:last-child td{ border-bottom:0; }
+
+/* Minimalist lead popup (Arihant-style): photo + Project + Name + Mobile */
+.leadpop-min{ max-width:400px; background:#fff; border-radius:20px; overflow:hidden;
+  box-shadow:0 24px 60px rgba(12,59,33,.28); }
+.leadpop-min .leadpop-media img{ width:100%; height:150px; object-fit:cover; display:block; }
+.leadpop-min .leadpop-close{ top:10px; right:10px; width:34px; height:34px; border-radius:50%;
+  background:rgba(10,10,10,.55); color:#fff; font-size:1.3rem; line-height:1;
+  display:flex; align-items:center; justify-content:center; padding:0; }
+.leadpop-min form.enquiry{ background:transparent; border:0; box-shadow:none; border-radius:0;
+  padding:16px 22px 18px; gap:11px; display:grid; }
+.leadpop-min form.enquiry h2{ text-align:center; font-size:1.3rem; margin:0; color:#0c3b21; }
+.leadpop-min .leadpop-sub{ text-align:center; color:#4c5a42; margin:-4px 0 2px; font-size:.9rem; }
+.leadpop-min form.enquiry label{ display:grid; gap:5px; font-weight:700; font-size:.88rem; color:#17250f; }
+.leadpop-min form.enquiry input, .leadpop-min form.enquiry select{
+  border:1.5px solid #cfdcc0; border-radius:11px; background:#fff; padding:12px 14px; font:inherit; width:100%; box-sizing:border-box; }
+.leadpop-min form.enquiry input:focus, .leadpop-min form.enquiry select:focus{
+  outline:2px solid #65a30d; border-color:#65a30d; }
+.leadpop-min .leadpop-phone{ display:flex; align-items:center; gap:8px;
+  border:1.5px solid #cfdcc0; border-radius:11px; padding-left:12px; }
+.leadpop-min .leadpop-phone input{ border:0 !important; flex:1; min-width:0; padding-left:2px; }
+.leadpop-min .leadpop-phone input:focus{ outline:none; }
+.leadpop-min .leadpop-submit{ background:linear-gradient(180deg,#2e7d1e,#14532d); color:#fff; border:0;
+  padding:14px; border-radius:999px; font-weight:800; font-size:1rem; cursor:pointer; width:100%; }
+.leadpop-min .leadpop-submit:hover{ background:#14532d; }
+.leadpop-min .fineprint{ text-align:center; margin:0; font-size:.85rem; }
+.leadpop-min .leadpop-done{ padding:16px 22px 18px; display:grid; gap:12px; text-align:center; }
+@media (max-width:480px){ .leadpop-min .leadpop-media img{ height:120px; } }
