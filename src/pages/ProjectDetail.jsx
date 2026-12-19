@@ -327,6 +327,9 @@ export default function ProjectDetail() {
           <button type="button" className="pd-act" onClick={() => openLeadPopup(p.slug, "Brochure")}>
             Download brochure
           </button>
+          <button type="button" className="pd-act" onClick={() => openLeadPopup(p.slug, "Site Visit")}>
+            Book a Site Visit
+          </button>
           <a
             className="pd-act ghost"
             href={"tel:+" + SITE.phoneIntl}
@@ -437,7 +440,13 @@ export default function ProjectDetail() {
                           <tr key={i}>
                             {row.map((c, j) => (
                               <td key={j} className={j === row.length - 1 ? "price" : j === 1 ? "type" : undefined}>
-                                {c}
+                                {j === row.length - 1 ? (
+                                  <button type="button" className="price-cell-btn" onClick={() => openLeadPopup(p.slug, "Price List")}>
+                                    {c}
+                                  </button>
+                                ) : (
+                                  c
+                                )}
                               </td>
                             ))}
                           </tr>
