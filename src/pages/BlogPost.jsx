@@ -57,8 +57,8 @@ export default function BlogPost() {
         datePublished: post.date,
         dateModified: post.date,
         mainEntityOfPage: SITE.url + "/blogs/" + post.slug,
-        author: { "@type": "Organization", name: "Gaurs Projects — Authorized Channel Partner" },
-        publisher: { "@type": "Organization", name: "Gaurs Projects — Authorized Channel Partner" },
+        author: { "@type": "Organization", name: "Gaurs Projects —  " },
+        publisher: { "@type": "Organization", name: "Gaurs Projects —  " },
       },
       {
         "@type": "FAQPage",

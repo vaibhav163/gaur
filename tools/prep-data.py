@@ -254,7 +254,7 @@ og.paste(lg, ((1200 - lg.width) // 2, 120), lg)
 f = ImageFont.truetype(SANS_B, 44); f2 = ImageFont.truetype(SANS, 32)
 d.text((600, 400), "Gaurs Group Projects", font=f, fill=NAVY, anchor="ma")
 d.text((600, 465), "Noida · Greater Noida · Ghaziabad", font=f2, fill=(70, 70, 70), anchor="ma")
-d.text((600, 535), "Authorized Channel Partner", font=f2, fill=GOLD, anchor="ma")
+d.text((600, 535), " ", font=f2, fill=GOLD, anchor="ma")
 og.save(os.path.join(PUB, "assets", "og-image.jpg"), quality=88)
 
 def reuse_image(src_rel, dest_rel, max_w=1400):

@@ -52,7 +52,7 @@ function brochurePdf(p) {
   // Page: A4 595 x 842. Deep-green header band + lime rule.
   rect(0, 742, 595, 100, 0.1, 0.18, 0.02);
   rect(0, 736, 595, 6, 0.52, 0.8, 0.09);
-  text(48, 800, 10, "F1", "GAURS GROUP PROJECTS - AUTHORIZED CHANNEL PARTNER", 0.85, 0.95, 0.55);
+  text(48, 800, 10, "F1", "GAURS GROUP PROJECTS -  ", 0.85, 0.95, 0.55);
   let y = 768;
   for (const line of wrap(p.name, 34).slice(0, 2)) {
     text(48, y, 24, "F2", line, 1, 1, 1);
@@ -95,7 +95,7 @@ function brochurePdf(p) {
   text(48, 112, 10.5, "F1", "Or enquire at www.gaurproject.in/projects/" + p.slug, 0.85, 0.95, 0.55);
 
   const disclaimer =
-    "Disclaimer: This info sheet is shared by an authorized channel partner of Gaurs Group and is not the " +
+    "Disclaimer: This info sheet is shared by an   of Gaurs Group and is not the " +
     "official website or brochure of Gaurs Group. Details are as published for this project and may change " +
     "without notice; prices and availability are confirmed on enquiry. RERA numbers, where shown, are as " +
     "printed in project sources - please verify the current registration on the state RERA portal before booking.";
