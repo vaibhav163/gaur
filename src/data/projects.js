@@ -1786,7 +1786,18 @@ export const PROJECTS = [
 ];
 
 export function projectBySlug(slug) {
-  return PROJECTS.find((p) => p.slug === slug) || null;
+  const exact = PROJECTS.find((p) => p.slug === slug);
+  if (exact) return exact;
+  // Alias: most slugs carry the gaur- prefix, a few do not
+  // (aero-heights, lpw, 32nd-parkview...). Accept the gaur-<slug>
+  // variant of an existing project so /projects/gaur-aero-heights
+  // resolves instead of 404ing. Exact match wins first, so real
+  // gaur-* projects are never shadowed. ProjectDetail redirects
+  // alias URLs to the canonical slug; vercel.json 301s them too.
+  if (typeof slug === "string" && slug.startsWith("gaur-")) {
+    return PROJECTS.find((p) => p.slug === slug.slice(5)) || null;
+  }
+  return null;
 }
 export function projectsByCity(city) {
   return PROJECTS.filter((p) => p.city === city);

@@ -38,6 +38,58 @@ const FAQ = [
   ],
 ];
 
+
+const NEW_YEAR_FAQ = [
+  ["Which locations should homebuyers compare in 2027?", "Compare Noida Sectors 44 and 150, Greater Noida West Sector 1 and Techzone 4, Greater Noida Sigma III and Omicron 1A, and Yamuna Expressway Sector 22D against your commute, school run and move-in date."],
+  ["How should I compare two apartments fairly?", "Ask both sales teams for the same configuration, carpet area, full cost sheet, payment dates, phase, UP RERA number and expected possession date, then compare total cost on identical items."],
+  ["Should I verify RERA before booking?", "Yes. Check the project and phase on the UP RERA portal and match the registration number to the tower on your offer before making any payment."],
+];
+
+function NewYearBlog() {
+  return (<>
+    <p>“Can we paint my room this time?”</p>
+    <p>For a family that has moved between rented flats, a child’s question can turn a familiar New Year’s resolution into a real plan. Maybe this is the year you finally choose the colour of the walls, plant a balcony garden and stop wondering whether the lease will be renewed.</p>
+    <p>Then you open the property listings. The same budget brings up a two-bedroom flat near work, a three-bedroom home closer to your parents and a new apartment along the Yamuna Expressway that may take years to finish.</p>
+    <p>Which one deserves your first site visit?</p>
+    <h2>Start with the date you want the keys</h2>
+    <p>If you want to celebrate Diwali 2027 in your own living room, put your move-in date at the top of the page. A flat you can inspect today deserves an early visit. Ask when you could take possession of that exact unit and how much time you would need for interiors before moving in.</p>
+    <p>If 2027 is the year you plan to book, you have room to consider new residential projects in Noida and Greater Noida. Write down how long you can comfortably keep renting while making payments on the new home. That answer can rule out an unsuitable option before you spend a weekend touring it.</p>
+    <h2>What would an extra bedroom cost you in time?</h2>
+    <p>Imagine a couple choosing between two homes. One is a 2 BHK a short ride from work. The other is a 3 BHK with enough space for visiting parents, but the journey takes an extra 20 minutes each way.</p>
+    <p>For one person commuting five days a week, that adds up to three hours and twenty minutes. For someone who goes in twice a week, it’s eighty minutes. The same extra bedroom can make perfect sense for one household and leave another rushing through dinner every night.</p>
+    <p>Before arranging visits, ask everyone who will live in the new home to name one thing they would miss about the current neighbourhood. It might be a grandparent who can pick the children up at short notice, a familiar doctor or a park within walking distance. Put those answers alongside the budget. They give you a practical way to choose between two equally attractive homes.</p>
+    <p>The nine projects in this guide include recent launches and ongoing developments. A 2027 purchase may mean a later move. Check the timeline for the specific tower before planning around a school term or a lease renewal. Use the examples below to plan your visits, then confirm which flats are available directly with the sales team.</p>
+    <figure className="blog-hero"><img src="/images/blogs/new-year-new-home-2027-amenities.webp" alt="Residential towers, clubhouse pool and landscaped amenities — illustrative image" width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Illustrative image — amenities vary by project, confirm from the official brochure.</figcaption></figure>
+    <h2>Where to buy a home in Noida and beyond</h2>
+    <p><strong>Noida, Sectors 44 and 150.</strong> Compare Godrej Riverine in Sector 44 with ATS Kingston Heath in Sector 150. If your week takes you through Botanical Garden, try the Sector 44 route first. If you work along the Noida–Greater Noida Expressway, time the return trip to Sector 150 from your office. Include the wait for a cab and the walk from the gate to your tower.</p>
+    <p>When comparing flats in Noida, bring measurements for your dining table and largest bed. Mark the space the chairs and wardrobe doors need on each floor plan.</p>
+    <p><strong>Greater Noida West, Sector 1 and Techzone 4.</strong> If you’re considering ATS Destinaire in Sector 1 and <Link to="/projects/aspire-centurian-park-by-gaurs">Aspire Centurian Park by Gaurs</Link> in Techzone 4, call the school transport office first. Ask where the bus stops, when it arrives and how long the children spend on board. Then walk from the proposed tower entrance to the pickup point.</p>
+    <p>Ask for the latest construction photographs of the particular tower on offer. At a site visit, check which entrance families will use while other blocks are being built.</p>
+    <p><strong>Greater Noida, Sigma III and Omicron 1A.</strong> Buyers searching for Eldeco Sigma 3 will find the project listed as Eldeco Quintessence. Compare its floor plans with Godrej Arden in the same sector. Look at where the bedrooms sit in relation to the living room. Could your parents rest comfortably while the family watches television?</p>
+    <p>In Omicron 1A, Eldeco 7 Peaks Residences offers 3 and 4 BHK homes and is registered with UP RERA. If you’re comparing it with the two Sigma III options, request the same configuration from all three. Compare carpet area, storage and the route to your regular market before deciding whether to change neighbourhoods.</p>
+    <p><strong>Yamuna Expressway, Sector 22D.</strong> Consider ACE Verde and Arihant Seasons, registered with UP RERA in February 2026. Ask for the next construction milestone and the amount due at that stage. Visit a grocery shop, pharmacy and clinic from each project entrance to see what is open today.</p>
+    <p>For property investment on the Yamuna Expressway, ask local agents about signed leases in nearby completed homes. How long did each flat stand empty, and what furnishings did tenants expect?</p>
+    <p>Take a photograph of each site entrance and save it with the floor plan and dated price quote. After three visits in one day, it’s surprisingly easy to remember the bright corner bedroom from one apartment and the quieter street from another as features of the same home.</p>
+    <figure className="blog-hero"><img src="/images/blogs/new-year-new-home-2027-locations.webp" alt="Residential towers and expressway connectivity around Noida and Greater Noida — illustrative image" width="738" height="415" loading="lazy" decoding="async" /><figcaption>Illustrative image — locations and connectivity vary by project.</figcaption></figure>
+    <h2>How to compare six builders on the same terms</h2>
+    <p>Pick two locations and give each sales team the same brief. Ask for one flat within your budget and one alternative with a different layout. Ask what would change in the total price and move-in date if you chose the second option.</p>
+    <p>Our six property enquiry websites cover <a href="https://www.eldecogrp.com/" target="_blank" rel="noopener">Eldeco</a>, <a href="https://www.acegroupsales.com/" target="_blank" rel="noopener">ACE Group</a>, <a href="https://www.arihantprojectsales.com/" target="_blank" rel="noopener">Arihant</a>, <a href="https://www.atsproject.in/" target="_blank" rel="noopener">ATS Projects</a>, <Link to="/projects">Gaur</Link> and <a href="https://www.godrejprojectsales.com/" target="_blank" rel="noopener">Godrej Properties</a>. Look for homes matching your chosen areas and ask which units are currently available. The selection varies by builder and location. We are an authorized channel partner, not the official builder website.</p>
+    <figure className="blog-hero"><img src="/images/blogs/new-year-new-home-2027-planning.webp" alt="Couple comparing a floor plan and budget before a site visit — illustrative image" width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Illustrative image.</figcaption></figure>
+    <h2>Which offer actually costs less?</h2>
+    <p>Suppose one apartment is advertised at ₹1.50 crore. The cost sheet adds ₹8 lakh for items that a second apartment already includes in its ₹1.55 crore quote. Compare the same items and the second home comes out ₹3 lakh cheaper.</p>
+    <p>These figures are an example. For actual offers, ask which charges cover parking, club access, maintenance deposits and floor preferences. Get separate estimates for registration, applicable taxes and interiors. Put the payment dates beside the amounts so you can see when the biggest expenses will fall.</p>
+    <p>If you plan to let the flat out, do the calculation again with two months of vacancy and an allowance for repairs. See whether you could still cover the payments if finding a tenant took longer.</p>
+    <h2>A message to send before your first site visit</h2>
+    <p>“We’re looking for a ___ BHK in ___ with a total budget of ₹___. We would like to move in by ___. Could you share two available flats with their carpet areas, floor plans, full cost sheets, payment dates and expected possession dates? Please include the phase and UP RERA registration number, and let us know which units we can visit.”</p>
+    <p>Check the project and phase on the <a href="https://www.up-rera.in/" target="_blank" rel="noopener">UP RERA portal</a> before making a payment. Match the registration number to the tower on your offer. A registration date and a launch date tell you different things, and neither is a promise of possession.</p>
+    <h2>One last question for the family</h2>
+    <p>When you get home from the visits, ask everyone what they would look forward to on an ordinary evening in each flat. Someone might mention a shorter drive. Someone else might have already picked a spot for the balcony garden.</p>
+    <p>And if your child has chosen a colour for the bedroom, keep that paint sample. It’s a lovely reminder of why you started looking in the first place.</p>
+    <h2>Frequently Asked Questions</h2>
+    {NEW_YEAR_FAQ.map(([q, a]) => (<div key={q}><h3>{q}</h3><p>{a}</p></div>))}
+  </>);
+}
+
 export default function BlogPost() {
   const { slug } = useParams();
   const post = blogBySlug(slug);
@@ -57,12 +109,12 @@ export default function BlogPost() {
         datePublished: post.date,
         dateModified: post.date,
         mainEntityOfPage: SITE.url + "/blogs/" + post.slug,
-        author: { "@type": "Organization", name: "Gaurs Projects —  " },
-        publisher: { "@type": "Organization", name: "Gaurs Projects —  " },
+        author: { "@type": "Organization", name: "Gaurs Projects — Authorized Channel Partner" },
+        publisher: { "@type": "Organization", name: "Gaurs Projects — Authorized Channel Partner" },
       },
       {
         "@type": "FAQPage",
-        mainEntity: FAQ.map(([q, a]) => ({
+        mainEntity: (post.slug==='new-year-new-home-2027-buying-guide-noida' ? NEW_YEAR_FAQ : FAQ).map(([q, a]) => ({
           "@type": "Question",
           name: q,
           acceptedAnswer: { "@type": "Answer", text: a },
@@ -106,6 +158,7 @@ export default function BlogPost() {
           <figcaption>Artistic impression — representative render, may differ from the actual project.</figcaption>
         </figure>
 
+        {post.slug === "new-year-new-home-2027-buying-guide-noida" ? <NewYearBlog /> : (<>
         <p>
           Sector 150 has become a closely watched residential location along the Noida–Greater Noida
           Expressway. Its green surroundings, sports-led planning and access to established employment
@@ -395,10 +448,11 @@ export default function BlogPost() {
             <p>{a}</p>
           </div>
         ))}
+        </>)}
       </article>
 
-      <section className="block" aria-label="Enquire about Gaurs Sector 150 Noida">
-        <EnquiryForm defaultProject={post.projectSlug} heading="Enquire about Gaurs Sector 150 Noida" />
+      <section className="block" aria-label="Enquire about this blog">
+        <EnquiryForm defaultProject={post.projectSlug} heading={post.slug==="new-year-new-home-2027-buying-guide-noida" ? "Enquire — New Year, New Home 2027" : "Enquire about Gaurs Sector 150 Noida"} />
       </section>
     </div>
   );

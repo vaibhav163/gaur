@@ -13,7 +13,7 @@ export default function Header() {
         <Link className="brand" to="/" aria-label="Gaurs Projects — home" onClick={close}>
           <img className="brand-logo" src={SITE.logo} alt="Gaurs — your own world" width="258" height="111" />
           <span className="brand-text">
-            <span className="brand-sub"> </span>
+            <span className="brand-sub">Authorized Channel Partner</span>
           </span>
         </Link>
         <button

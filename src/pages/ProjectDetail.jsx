@@ -644,7 +644,7 @@ export default function ProjectDetail() {
           ["key", "End-to-End", "Support", actTel],
         ]} />
         <p className="pr-disclaimer">
-            disclaimer: This website is operated by an   of
+          Authorized Channel Partner disclaimer: This website is operated by an authorized channel partner of
           Gaurs Group and is not the official website of Gaurs Group. Project details, prices and availability
           are subject to change — please verify RERA registration and all details before booking.
         </p>
