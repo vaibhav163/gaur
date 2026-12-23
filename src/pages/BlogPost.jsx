@@ -73,7 +73,7 @@ function NewYearBlog() {
     <figure className="blog-hero"><img src="/images/blogs/new-year-new-home-2027-locations.webp" alt="Residential towers and expressway connectivity around Noida and Greater Noida — illustrative image" width="738" height="415" loading="lazy" decoding="async" /><figcaption>Illustrative image — locations and connectivity vary by project.</figcaption></figure>
     <h2>How to compare six builders on the same terms</h2>
     <p>Pick two locations and give each sales team the same brief. Ask for one flat within your budget and one alternative with a different layout. Ask what would change in the total price and move-in date if you chose the second option.</p>
-    <p>Our six property enquiry websites cover <a href="https://www.eldecogrp.com/" target="_blank" rel="noopener">Eldeco</a>, <a href="https://www.acegroupsales.com/" target="_blank" rel="noopener">ACE Group</a>, <a href="https://www.arihantprojectsales.com/" target="_blank" rel="noopener">Arihant</a>, <a href="https://www.atsproject.in/" target="_blank" rel="noopener">ATS Projects</a>, <Link to="/projects">Gaur</Link> and <a href="https://www.godrejprojectsales.com/" target="_blank" rel="noopener">Godrej Properties</a>. Look for homes matching your chosen areas and ask which units are currently available. The selection varies by builder and location. We are an authorized channel partner, not the official builder website.</p>
+    <p>Our six property enquiry websites cover <a href="https://www.eldecogrp.com/" target="_blank" rel="noopener">Eldeco</a>, <a href="https://www.acegroupsales.com/" target="_blank" rel="noopener">ACE Group</a>, <a href="https://www.arihantprojectsales.com/" target="_blank" rel="noopener">Arihant</a>, <a href="https://www.atsproject.in/" target="_blank" rel="noopener">ATS Projects</a>, <Link to="/projects">Gaur</Link> and <a href="https://www.godrejprojectsales.com/" target="_blank" rel="noopener">Godrej Properties</a>. Look for homes matching your chosen areas and ask which units are currently available. The selection varies by builder and location. We are an   , not the official builder website.</p>
     <figure className="blog-hero"><img src="/images/blogs/new-year-new-home-2027-planning.webp" alt="Couple comparing a floor plan and budget before a site visit — illustrative image" width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Illustrative image.</figcaption></figure>
     <h2>Which offer actually costs less?</h2>
     <p>Suppose one apartment is advertised at ₹1.50 crore. The cost sheet adds ₹8 lakh for items that a second apartment already includes in its ₹1.55 crore quote. Compare the same items and the second home comes out ₹3 lakh cheaper.</p>
@@ -109,8 +109,8 @@ export default function BlogPost() {
         datePublished: post.date,
         dateModified: post.date,
         mainEntityOfPage: SITE.url + "/blogs/" + post.slug,
-        author: { "@type": "Organization", name: "Gaurs Projects — Authorized Channel Partner" },
-        publisher: { "@type": "Organization", name: "Gaurs Projects — Authorized Channel Partner" },
+        author: { "@type": "Organization", name: "Gaurs Projects —   " },
+        publisher: { "@type": "Organization", name: "Gaurs Projects —   " },
       },
       {
         "@type": "FAQPage",

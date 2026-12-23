@@ -18,7 +18,7 @@ export default function Footer() {
                 Gaur Project<em>.in</em>
               </p>
               <p style={{ maxWidth: "40ch" }}>
-                Authorized channel partner for Gaurs Group projects across Noida, Greater Noida,
+                   for Gaurs Group projects across Noida, Greater Noida,
                 Ghaziabad and the Yamuna Expressway — residential, commercial and township
                 developments with price lists and site-visit support.
               </p>
@@ -72,7 +72,7 @@ export default function Footer() {
           <div className="disclaimer">
             <p>
               <b>Disclaimer:</b> — this is not the official Gaurs Group website.
-              This website is owned and operated by an <b>authorized channel partner</b> of Gaurs Group and
+              This website is owned and operated by an <b>  </b> of Gaurs Group and
               is <b>not</b> the official website of Gaurs Group. Project names,
               images and details are shown for information only; images are representative renders and may
               differ from the actual project. Prices and availability change without notice and are
