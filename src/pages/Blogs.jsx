@@ -40,7 +40,7 @@ export default function Blogs() {
           <h1 className="sec-title" id="blogs-h">
             Blogs
           </h1>
-          <p>Project updates, launch news and home-buying guides from the channel partner desk.</p>
+          <p>Project updates, launch news and home-buying guides from thedesk.</p>
         </div>
         <div className="blog-grid">
           {BLOGS.map((b) => (

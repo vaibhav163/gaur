@@ -85,7 +85,7 @@ export const LANDINGS = [
     slug: "3bhk-flats-in-noida",
     label: "3 BHK Flats in Noida",
     h1: "3 BHK Flats in Noida",
-    title: "3 BHK Flats in Noida — Gaurs Group Projects | Channel Partner",
+    title: "3 BHK Flats in Noida — Gaurs Group Projects ",
     description:
       "Looking for a 3 BHK flat in Noida by Gaurs Group? Gaurs Sector 150 Noida is an upcoming 3, 4 & 5 BHK residential project near the Noida-Greater Noida Expressway. Call +91 87997 56026.",
     filter: (p) => locationBucket(p) === "Noida" && bhksOf(p).has(3),
@@ -108,7 +108,7 @@ export const LANDINGS = [
     slug: "4bhk-flats-in-noida",
     label: "4 BHK Flats in Noida",
     h1: "4 BHK Flats in Noida",
-    title: "4 BHK Flats in Noida — Gaurs Group Projects | Channel Partner",
+    title: "4 BHK Flats in Noida — Gaurs Group Projects ",
     description:
       "Looking for a 4 BHK flat in Noida by Gaurs Group? Gaurs Sector 150 Noida is an upcoming 3, 4 & 5 BHK residential project near the Noida-Greater Noida Expressway. Call +91 87997 56026.",
     filter: (p) => locationBucket(p) === "Noida" && bhksOf(p).has(4),
@@ -132,7 +132,7 @@ export const LANDINGS = [
     slug: "residential-projects-in-noida",
     label: "Residential Projects in Noida",
     h1: "Residential Projects in Noida",
-    title: "Residential Projects in Noida — Gaurs Group | Channel Partner",
+    title: "Residential Projects in Noida — Gaurs Group ",
     description:
       "Gaurs Group residential projects in Noida — Gaur Grandeur (Sector-119) and the upcoming Gaurs Sector 150 Noida, with status and project details. Call +91 87997 56026 for availability and prices.",
     filter: (p) => locationBucket(p) === "Noida" && typeGroupsOf(p).includes("Residential"),

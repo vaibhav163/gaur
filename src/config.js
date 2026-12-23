@@ -7,7 +7,7 @@ export const SITE = {
   phoneDisplay: "+91 87997 56026",
   phoneIntl: "918799756026",
   whatsapp: "918799756026",
-  // EmailJS keys — the shared account used across the channel partner
+  // EmailJS keys — the shared account used across the
   // sites (publicKey / serviceId / templateId).
   emailjs: {
     publicKey: "xLfYDZXLlR6IeQ-C6",

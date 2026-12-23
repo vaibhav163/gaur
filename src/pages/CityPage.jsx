@@ -18,7 +18,7 @@ export default function CityPage({ citySlug }) {
   }, [city, meta]);
   if (!meta) return <NotFound />;
 
-  const title = "Gaurs Projects in " + meta.name + " — Gaurs Group | Channel Partner";
+  const title = "Gaurs Projects in " + meta.name + " — Gaurs Group ";
   const description =
     "Explore " +
     list.length +

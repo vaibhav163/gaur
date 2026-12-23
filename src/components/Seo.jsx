@@ -56,7 +56,7 @@ export const PAGE_SEO = {
     d: "Browse all 50 Gaurs Group (Gaursons India) projects: residences, integrated townships, commercial spaces and retail across Noida, Greater Noida and Ghaziabad. Prices, galleries and RERA details. Call +91 87997 56026.",
   },
   about: {
-    t: "About Gaurs Group | Gaursons India — Channel Partner",
+    t: "About Gaurs Group | Gaursons India ",
     d: "Gaurs Group (Gaursons India, founded 1995) is a Ghaziabad-based developer that has delivered 75 projects and 75,000+ homes across Delhi NCR. Learn about the portfolio and this channel-partner website.",
   },
   contact: {

@@ -76,7 +76,7 @@ export default function About() {
             />
             <div className="contact-cards" style={{ marginTop: 18 }}>
               <div className="contact-card">
-                <h3>Talk to the channel partner desk</h3>
+                <h3>Talk to the desk</h3>
                 <p>
                   <a
                     className="big"
