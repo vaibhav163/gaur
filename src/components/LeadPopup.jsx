@@ -5,6 +5,7 @@ import { PROJECTS, projectBySlug } from "../data/projects.js";
 import { cardPhoto } from "../lib/images.js";
 import { submitLead, validName, validPhone } from "../lib/lead.js";
 import { OPEN_LEAD_EVENT } from "../lib/popup.js";
+import { LANDINGS } from "../lib/landings.js";
 import { useToast } from "./Toast.jsx";
 
 // Minimalist lead popup (Arihant-style, user's order 2026-12-19):
@@ -18,6 +19,7 @@ function eligible(pathname) {
   if (pathname === "/") return true;
   if (/^\/projects\/[a-z0-9-]+$/.test(pathname)) return true;
   if (/^\/projects-in-[a-z-]+$/.test(pathname)) return true;
+  if (LANDINGS.some((l) => pathname === "/" + l.slug)) return true;
   return false;
 }
 
