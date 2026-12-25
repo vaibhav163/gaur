@@ -36,9 +36,13 @@ export default function Footer() {
             <nav aria-label="Explore projects">
               <h3>Explore Projects</h3>
               <ul>
-                <li><Link to="/projects?type=Residential">› Residential Projects</Link></li>
+                <li><Link to="/residential-projects">› Residential Projects</Link></li>
                 <li><Link to="/commercial-projects">› Commercial Projects</Link></li>
                 <li><Link to="/projects?type=Plots">› Plots</Link></li>
+                <li><Link to="/2bhk-flats-in-noida">› 2 BHK Flats in Noida</Link></li>
+                <li><Link to="/3bhk-flats-in-noida">› 3 BHK Flats in Noida</Link></li>
+                <li><Link to="/4bhk-flats-in-noida">› 4 BHK Flats in Noida</Link></li>
+                <li><Link to="/5bhk-flats-in-noida">› 5 BHK Flats in Noida</Link></li>
                 {LANDINGS.slice(0, 3).map((l) => (
                   <li key={l.slug}><Link to={"/" + l.slug}>› {l.label}</Link></li>
                 ))}

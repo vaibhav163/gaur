@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.gaurproject.in/</loc>
     <lastmod>2026-11-09</lastmod>
@@ -41,6 +41,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.gaurproject.in/2bhk-flats-in-noida</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.gaurproject.in/3bhk-flats-in-noida</loc>
     <lastmod>2026-11-09</lastmod>
     <priority>0.8</priority>
@@ -51,8 +56,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.gaurproject.in/5bhk-flats-in-noida</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.gaurproject.in/residential-projects-in-noida</loc>
     <lastmod>2026-11-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.gaurproject.in/residential-projects</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -237,7 +252,19 @@
   </url>
   <url>
     <loc>https://www.gaurproject.in/projects/gaurs-sector-150-noida</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <image:image>
+      <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/hero.webp</image:loc>
+      <image:title>Gaurs Sector 150 Noida artistic impression</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/gallery-1.webp</image:loc>
+      <image:title>Gaurs Sector 150 Noida landscaped greens — artistic impression</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/gallery-2.webp</image:loc>
+      <image:title>Gaurs Sector 150 Noida lifestyle and amenities — illustrative amenities, not confirmed project facilities</image:title>
+    </image:image>
     <priority>0.7</priority>
   </url>
   <url>
@@ -319,5 +346,36 @@
     <loc>https://www.gaurproject.in/projects/gaur-city-arcade</loc>
     <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.gaurproject.in/blogs</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.gaurproject.in/blogs/gaurs-sector-150-noida-launch-updates</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/hero.webp</image:loc>
+      <image:title>Gaurs Sector 150 Noida artistic impression</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/gallery-1.webp</image:loc>
+      <image:title>Gaurs Sector 150 Noida landscaped greens — artistic impression</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gaurproject.in/images/projects/gaurs-sector-150-noida/gallery-2.webp</image:loc>
+      <image:title>Gaurs Sector 150 Noida lifestyle and amenities — illustrative amenities, not confirmed project facilities</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.gaurproject.in/blogs/new-year-new-home-2027-buying-guide-noida</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.gaurproject.in/images/blogs/new-year-new-home-2027-cover.webp</image:loc><image:title>New Year, New Home 2027 buying guide</image:title></image:image>
+    <image:image><image:loc>https://www.gaurproject.in/images/blogs/new-year-new-home-2027-amenities.webp</image:loc><image:title>Residential amenities illustrative image</image:title></image:image>
+    <image:image><image:loc>https://www.gaurproject.in/images/blogs/new-year-new-home-2027-locations.webp</image:loc><image:title>Noida Greater Noida locations illustrative image</image:title></image:image>
+    <image:image><image:loc>https://www.gaurproject.in/images/blogs/new-year-new-home-2027-planning.webp</image:loc><image:title>Comparing floor plan and budget illustrative image</image:title></image:image>
   </url>
 </urlset>

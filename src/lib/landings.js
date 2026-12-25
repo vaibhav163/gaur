@@ -82,6 +82,31 @@ export const LANDINGS = [
     ],
   },
   {
+    slug: "2bhk-flats-in-noida",
+    label: "2 BHK Flats in Noida",
+    h1: "2 BHK Flats in Noida",
+    title: "2 BHK Flats in Noida — Gaurs Group Projects",
+    description:
+      "Looking for a 2 BHK flat in Noida by Gaurs Group? No Gaurs project in Noida lists a 2 BHK right now — the nearest Gaurs 2 BHK homes are in Greater Noida West. Call +91 87997 56026.",
+    filter: (p) => locationBucket(p) === "Noida" && bhksOf(p).has(2),
+    intro: (list) =>
+      list.length
+        ? [
+            "The Gaurs Group project" +
+              (list.length === 1 ? "" : "s") +
+              " in Noida listing a 2 BHK configuration: " +
+              namesAndPlaces(list) +
+              ".",
+            "Prices are shared on enquiry — call us or send the callback form and our desk will share the current price list and availability.",
+          ]
+        : [
+            "No Gaurs Group project in Noida currently lists a 2 BHK configuration. The group's Noida projects are Gaur Grandeur in Sector-119 (delivered, configurations not specified in its published data) and the upcoming Gaurs Sector 150 Noida, which offers larger 3, 4 & 5 BHK apartments with RERA registration still published as \"Coming Soon\".",
+            "The nearest Gaurs 2 BHK homes are in Greater Noida West — Gaur City 7th Avenue and Gaur City 14th Avenue in Gaur City, both listing 2 & 3 BHK apartments — listed below with their real locations. Call or WhatsApp +91 87997 56026 and our desk will confirm current availability and prices.",
+          ],
+    suggestHeading: "2 BHK Gaurs projects nearby — Greater Noida West",
+    suggest: (p) => locationBucket(p) === "Greater Noida West" && bhksOf(p).has(2),
+  },
+  {
     slug: "3bhk-flats-in-noida",
     label: "3 BHK Flats in Noida",
     h1: "3 BHK Flats in Noida",
@@ -129,6 +154,30 @@ export const LANDINGS = [
       (locationBucket(p) === "Greater Noida West" || locationBucket(p) === "Greater Noida") && bhksOf(p).has(4),
   },
   {
+    slug: "5bhk-flats-in-noida",
+    label: "5 BHK Flats in Noida",
+    h1: "5 BHK Flats in Noida",
+    title: "5 BHK Flats in Noida — Gaurs Group Projects",
+    description:
+      "Looking for a 5 BHK flat in Noida by Gaurs Group? Gaurs Sector 150 Noida is an upcoming 3, 4 & 5 BHK residential project near the Noida-Greater Noida Expressway. RERA: Coming Soon. Call +91 87997 56026.",
+    filter: (p) => locationBucket(p) === "Noida" && bhksOf(p).has(5),
+    intro: (list) =>
+      list.length
+        ? [
+            "The Gaurs Group project in Noida that lists a 5 BHK configuration is " +
+              namesAndPlaces(list) +
+              " — an upcoming residential development offering 3, 4 & 5 BHK apartments, with RERA registration still published as \"Coming Soon\" and the price available on request.",
+            "The group's other Noida project — Gaur Grandeur in Sector-119 — is delivered, and its published project data does not specify flat configurations. Other Gaurs 5 BHK options near Noida include Aspire Leisure Park in Techzone-4, Greater Noida West and the villas at Gaur Yamuna City on the Yamuna Expressway.",
+            "Prices are shared on enquiry — call us or send the callback form and our desk will share the current price list, payment plan and availability.",
+          ]
+        : [
+            "No Gaurs Group project in Noida currently lists a 5 BHK configuration.",
+            "For a 5 BHK by Gaurs Group, the current options are in Greater Noida West and on the Yamuna Expressway — listed below with their real locations.",
+          ],
+    suggestHeading: "5 BHK Gaurs projects nearby — Greater Noida West & Yamuna Expressway",
+    suggest: (p) => locationBucket(p) !== "Noida" && bhksOf(p).has(5),
+  },
+  {
     slug: "residential-projects-in-noida",
     label: "Residential Projects in Noida",
     h1: "Residential Projects in Noida",
@@ -147,6 +196,34 @@ export const LANDINGS = [
       "Gaur Grandeur is a delivered residential project, so homes there come up through resale and ready inventory rather than a launch. Gaurs Sector 150 Noida is an upcoming 3, 4 & 5 BHK development with RERA registration still published as \"Coming Soon\" and prices on request — tell us your budget and configuration and our desk will confirm what is actually available.",
       "For a wider choice of Gaurs homes near Noida, the group's ongoing residential projects in Greater Noida West and on the Yamuna Expressway are one click away from the links below.",
     ],
+  },
+  {
+    slug: "residential-projects",
+    label: "Residential Projects",
+    h1: "Residential Projects by Gaurs Group",
+    title: "Gaurs Residential Projects — Flats & Homes in Noida, Greater Noida & Ghaziabad",
+    description:
+      "Gaurs Group residential projects across Noida, Greater Noida, Greater Noida West, Yamuna Expressway and Ghaziabad — flats, villas and township homes with status and RERA details. Call +91 87997 56026.",
+    filter: (p) => typeGroupsOf(p).includes("Residential"),
+    intro: (list) => {
+      const byBucket = {};
+      list.forEach((p) => {
+        const b = locationBucket(p);
+        byBucket[b] = (byBucket[b] || 0) + 1;
+      });
+      const spread = Object.entries(byBucket)
+        .map(([b, n]) => n + " in " + b)
+        .join(", ");
+      return [
+        "Gaurs Group's residential portfolio on this site runs to " +
+          list.length +
+          " projects — " +
+          spread +
+          " — from delivered homes in Ghaziabad and Gaur City to the newest launches on the Yamuna Expressway and the upcoming Gaurs Sector 150 Noida (RERA registration still published as \"Coming Soon\").",
+        "Configurations range from 2 & 3 BHK apartments in Gaur City, Greater Noida West to 3, 4 & 5 BHK residences and independent villas; each project below shows its published configuration, status and RERA number exactly as listed.",
+        "Prices and available units are confirmed on enquiry — tell us the location and configuration you need and our desk will share the live options, price list and site-visit slots.",
+      ];
+    },
   },
   {
     slug: "commercial-projects",

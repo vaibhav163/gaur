@@ -47,9 +47,12 @@ const LANDING_SLUGS = [
   "new-launch-projects-in-greater-noida",
   "new-launch-projects-in-noida",
   "new-launch-projects-in-yamuna-expressway",
+  "2bhk-flats-in-noida",
   "3bhk-flats-in-noida",
   "4bhk-flats-in-noida",
+  "5bhk-flats-in-noida",
   "residential-projects-in-noida",
+  "residential-projects",
   "commercial-projects",
 ];
 const urls = [

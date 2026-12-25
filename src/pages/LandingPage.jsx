@@ -4,7 +4,7 @@ import EnquiryForm from "../components/EnquiryForm.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
 import Seo from "../components/Seo.jsx";
 import { SITE } from "../config.js";
-import { PROJECTS } from "../data/projects.js";
+import { PROJECTS, waLink } from "../data/projects.js";
 import { LANDINGS, landingProjects } from "../lib/landings.js";
 import { track } from "../lib/tracking.js";
 import NotFound from "./NotFound.jsx";
@@ -85,9 +85,22 @@ export default function LandingPage({ slug }) {
               Nothing in the current Gaurs portfolio matches this search exactly. The closest real
               options are below — or ask us on WhatsApp and we’ll confirm what is available.
             </p>
-            <Link className="btn" to="/projects">
-              Browse all {PROJECTS.length} projects
-            </Link>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
+              <Link className="btn" to="/projects">
+                Browse all {PROJECTS.length} projects
+              </Link>
+              <a className="btn" href={"tel:+" + SITE.phoneIntl} data-track="call_click" onClick={() => track("call_click")}>
+                Call {SITE.phoneDisplay}
+              </a>
+              <a
+                className="btn"
+                href={waLink("Hi, I'm looking for " + def.label + " by Gaurs Group. Please share available options.")}
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp us
+              </a>
+            </div>
           </div>
           {suggestions.length ? (
             <section aria-labelledby="nearby-matches" style={{ marginTop: 34 }}>
