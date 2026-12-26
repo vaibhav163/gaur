@@ -1299,8 +1299,8 @@ export const PROJECTS = [
   ],
   "plans": [],
   "locationMap": "",
-  "metaTitle": "Gaurs Sector 150, Noida — Price on Request",
-  "metaDesc": "Gaurs Sector 150 Noida — upcoming Residential project by Gaurs Group at Sector 150, Noida. Offers 3, 4 & 5 BHK Apartments. RERA: Coming Soon. Call +91 87997 56026 for details.",
+  "metaTitle": "Gaur Sector 150 Noida – 3, 4 & 5 BHK Flats | Gaur Project",
+  "metaDesc": "Explore Gaurs Sector 150 Noida, an upcoming residential project featuring proposed 3, 4 & 5 BHK luxury apartments. Check price, floor plans and RERA updates.",
   "sourceUrl": "https://www.gaurindia.com/projects/gaurs-sector-150-noida/",
   "partial": true,
   "upcoming": true
