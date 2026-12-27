@@ -228,3 +228,7 @@ form.enquiry input,form.enquiry select,form.enquiry textarea{ background:#fbfdf7
   table.price{ min-width:460px; }
   .anchor-cta span{ display:none; }
 }
+.blog-list{ color:#45523c; margin:12px 0 0 20px; line-height:1.7; }
+.blog-faq{ border:1px solid #e3ead6; border-radius:14px; padding:14px 18px; margin-top:12px; background:#fff; }
+.blog-faq summary{ cursor:pointer; font-weight:700; color:#1a2b12; font-size:1.05rem; }
+.blog-faq p{ margin-top:10px; }

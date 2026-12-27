@@ -2,6 +2,21 @@
 // this file holds the listing/SEO metadata for each post.
 export const BLOGS = [
   {
+    slug: "2-bhk-vs-3-bhk-vs-4-bhk-flats",
+    title: "2 BHK vs 3 BHK vs 4 BHK Flats: Which Home Should You Buy in 2027?",
+    metaTitle: "2 BHK vs 3 BHK vs 4 BHK Flats in Noida & Greater Noida",
+    description:
+      "Planning to buy a flat in 2027? Compare 2 BHK, 3 BHK and 4 BHK apartments in Noida, Greater Noida, Yamuna Expressway and Ghaziabad.",
+    date: "2026-12-27",
+    dateLabel: "27 December 2026",
+    category: "Home Buying Guide",
+    image: "/images/blogs/2-bhk-vs-3-bhk-vs-4-bhk-flats-2027.webp",
+    imageAlt: "A family looking out over a residential community from an apartment balcony.",
+    excerpt:
+      "Should you buy an affordable 2 BHK, spend a little more on a 3 BHK, or choose a spacious 4 BHK? Compare space, budget, maintenance and locations across Noida, Greater Noida, Yamuna Expressway and Ghaziabad.",
+    projectSlug: "gaur-city-7th-avenue",
+  },
+  {
     slug: "new-year-new-home-2027-buying-guide-noida",
     title: "Planning to Buy a Home in 2027? Explore the Most Promising Residential Locations in Noida and Beyond",
     metaTitle: "New Year, New Home 2027 — Buying Guide for Noida & Beyond",

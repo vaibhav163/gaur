@@ -5,6 +5,7 @@ import Seo from "../components/Seo.jsx";
 import { SITE } from "../config.js";
 import { blogBySlug } from "../data/blogs.js";
 import { track } from "../lib/tracking.js";
+import { openLeadPopup } from "../lib/popup.js";
 import NotFound from "./NotFound.jsx";
 
 const FAQ = [
@@ -44,6 +45,176 @@ const NEW_YEAR_FAQ = [
   ["How should I compare two apartments fairly?", "Ask both sales teams for the same configuration, carpet area, full cost sheet, payment dates, phase, UP RERA number and expected possession date, then compare total cost on identical items."],
   ["Should I verify RERA before booking?", "Yes. Check the project and phase on the UP RERA portal and match the registration number to the tower on your offer before making any payment."],
 ];
+
+const BHK_GUIDE_FAQ = [
+ [
+  "Should I buy a 2 BHK or 3 BHK flat in Noida in 2027?",
+  "A 2 BHK apartment may suit first-time homebuyers and smaller families. A 3 BHK apartment provides additional flexibility for growing families, guests and professionals working from home."
+ ],
+ [
+  "Which is the best apartment size for a family of four?",
+  "A three-bedroom apartment can provide separate bedrooms for parents and children. However, an efficiently designed two-bedroom apartment may also meet the requirements of a family of four."
+ ],
+ [
+  "Where can I find affordable 2 BHK flats in Greater Noida West?",
+  "Homebuyers can compare available properties in Gaur City and surrounding residential neighbourhoods of Noida Extension. Affordability depends on current property prices, apartment condition and individual budgets."
+ ],
+ [
+  "Is it worth buying a 4 BHK flat in Noida?",
+  "A four-bedroom apartment may be suitable for large families requiring additional privacy, guest accommodation and dedicated living spaces, provided the purchase and maintenance expenses are financially comfortable."
+ ],
+ [
+  "Which is better for living, Noida or Greater Noida?",
+  "Noida may appeal to buyers prioritising established commercial areas and metro connectivity. Greater Noida may suit buyers exploring planned residential sectors and spacious housing options."
+ ],
+ [
+  "Should I buy a flat on Yamuna Expressway in 2027?",
+  "Consider your workplace location, existing infrastructure, possession requirements and daily travel arrangements before purchasing a residential property along Yamuna Expressway."
+ ],
+ [
+  "Which apartment has better rental potential, 2 BHK or 3 BHK?",
+  "Rental potential depends on location, tenant demand, purchase cost, maintenance expenses and surrounding employment centres. Compare actual rental listings and vacancy levels within the shortlisted neighbourhood."
+ ],
+ [
+  "Can I buy a 3 BHK flat in Greater Noida under ₹1.5 crore?",
+  "Availability depends on the sector, apartment size, project specifications and current market conditions. Request updated quotations and compare the complete purchase cost before shortlisting a property."
+ ],
+ [
+  "Is a spacious 2 BHK better than a compact 3 BHK?",
+  "A spacious two-bedroom apartment may provide larger rooms and more comfortable living areas. A compact three-bedroom apartment offers an additional private room. The better choice depends on how your family uses the available space."
+ ],
+ [
+  "What documents should I check before purchasing a flat?",
+  "Review applicable title documents, project registration details, approved building plans, sale agreements, possession documentation and completion or occupancy certificates where applicable. Have the documents examined by a qualified property lawyer."
+ ]
+];
+
+function BhkGuideBlog() {
+  return (<>
+    <p>Buying a home is one of the biggest decisions most families make. While location, property prices and amenities are important considerations, deciding how much living space you actually need can be equally challenging.</p>
+    <p>Should you purchase an affordable two-bedroom apartment, spend a little more on a three-bedroom home or consider a spacious four-bedroom residence that accommodates your future requirements?</p>
+    <p>With a wide variety of residential projects in Noida, Greater Noida, Yamuna Expressway and Ghaziabad, homebuyers have several apartment configurations to explore.</p>
+    <p>A newly married couple purchasing their first apartment may have completely different requirements from a family with two children. Similarly, a working professional planning to buy a home near an employment hub may prioritise connectivity over additional bedrooms.</p>
+    <p>If you are planning to buy a flat in Delhi NCR in 2027, understanding the differences between 2 BHK, 3 BHK and 4 BHK apartments can help you choose a property that suits your lifestyle, financial situation and long-term plans.</p>
+    <h2>What Is the Difference Between 2 BHK, 3 BHK and 4 BHK Flats?</h2>
+    <p>BHK stands for Bedroom, Hall and Kitchen. It is commonly used to describe the configuration of residential properties in India.</p>
+    <p>Although the number of bedrooms is the most obvious difference, apartment configurations also influence privacy, usable space, furnishing expenses and monthly maintenance requirements.</p>
+    <p>A thoughtfully designed two-bedroom apartment may comfortably accommodate a small family, while a three-bedroom apartment provides additional flexibility for changing household requirements. Four-bedroom apartments generally cater to homebuyers looking for larger living spaces and additional privacy.</p>
+    <h3>2 BHK vs 3 BHK vs 4 BHK Comparison</h3>
+    <div className="blog-table-wrap"><table className="blog-table"><tbody><tr><th>Features</th><th>2 BHK</th><th>3 BHK</th><th>4 BHK</th></tr><tr><td>Bedrooms</td><td>2</td><td>3</td><td>4</td></tr><tr><td>Suitable for</td><td>Couples and small families</td><td>Growing families</td><td>Large and joint families</td></tr><tr><td>Purchase budget</td><td>Relatively lower</td><td>Moderate to higher</td><td>Generally higher</td></tr><tr><td>Maintenance expenses</td><td>Generally lower</td><td>Moderate</td><td>Generally higher</td></tr><tr><td>Home office flexibility</td><td>Limited</td><td>Good</td><td>Excellent</td></tr><tr><td>Guest accommodation</td><td>Limited</td><td>Comfortable</td><td>Spacious</td></tr><tr><td>Furnishing cost</td><td>Generally lower</td><td>Moderate</td><td>Generally higher</td></tr><tr><td>Future family needs</td><td>Limited flexibility</td><td>Good flexibility</td><td>Greater flexibility</td></tr></tbody></table></div>
+    <p>Actual apartment sizes and purchase costs depend on the location, project specifications, carpet area and available floor plans.</p>
+    <figure className="blog-hero"><img src="/images/blogs/2bhk-3bhk-4bhk-apartment-interior-comparison.webp" alt="Side-by-side views of living and dining spaces in 2 BHK, 3 BHK and 4 BHK apartments." width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Illustrative image.</figcaption></figure>
+    <h2>Who Should Buy a 2 BHK Flat?</h2>
+    <p>For many first-time homebuyers, a two-bedroom apartment offers a practical balance between affordability, comfort and everyday convenience.</p>
+    <p>People searching for 2 BHK flats in Noida and Greater Noida often include young professionals, newly married couples and families moving from rented accommodation into their own homes.</p>
+    <p>A two-bedroom apartment allows homeowners to maintain a separate bedroom for children, guests or professional activities while keeping household expenses manageable.</p>
+    <h3>A 2 BHK apartment may be suitable for</h3>
+    <ul className="blog-list"><li>First-time property buyers</li><li>Newly married couples</li><li>Small families with one child</li><li>Working professionals</li><li>Individuals purchasing their first independent home</li><li>Buyers looking for relatively lower maintenance expenses</li></ul>
+    <p>For example, a couple currently living in a rented apartment may prefer purchasing a well-connected two-bedroom property instead of committing to a larger home that stretches their monthly budget.</p>
+    <p>Homebuyers looking for <Link to="/2bhk-flats">2 BHK flats in Greater Noida West</Link> can explore different apartment layouts, existing residential communities and available properties according to their requirements.</p>
+    <p>Before purchasing, check whether the bedrooms accommodate your furniture comfortably and whether the kitchen, balconies and storage spaces meet your everyday needs.</p>
+    <h2>Who Should Buy a 3 BHK Flat?</h2>
+    <p>A three-bedroom apartment is often a practical choice for families expecting their housing requirements to change over the coming years.</p>
+    <p>The additional bedroom can serve as a children’s room, guest bedroom, home office or dedicated space for elderly parents.</p>
+    <p>Buyers searching for <Link to="/3bhk-flats">3 BHK flats in Noida</Link> frequently include families upgrading from smaller apartments and professionals who require additional space for remote working.</p>
+    <h3>A 3 BHK apartment may be suitable for</h3>
+    <ul className="blog-list"><li>Families with two children</li><li>Couples planning to expand their family</li><li>Professionals working from home</li><li>Families living with elderly parents</li><li>Existing homeowners upgrading from a 2 BHK apartment</li><li>Buyers planning long-term residential ownership</li></ul>
+    <p>Consider a family with two school-going children. As the children grow older, separate bedrooms may become increasingly useful for studying, privacy and personal development.</p>
+    <p>A three-bedroom apartment can accommodate these changing requirements without requiring the family to relocate immediately.</p>
+    <p>When comparing <Link to="/3bhk-flats">3 BHK apartments</Link>, pay attention to bedroom dimensions, ventilation, bathroom placement and the actual usable living area.</p>
+    <h2>When Should You Consider Buying a 4 BHK Luxury Apartment?</h2>
+    <p>For families requiring additional privacy, larger living areas and dedicated spaces for different activities, a four-bedroom apartment may be worth considering.</p>
+    <p>The demand for spacious residential configurations comes from a variety of buyers, including multigenerational families, business owners and existing homeowners planning a lifestyle upgrade.</p>
+    <p>People exploring luxury 4 BHK apartments in Noida often look for larger balconies, spacious living and dining areas, premium interior specifications and additional storage.</p>
+    <h3>A 4 BHK apartment may be suitable for</h3>
+    <ul className="blog-list"><li>Joint families</li><li>Families living with multiple generations</li><li>Business owners requiring a dedicated home office</li><li>Homeowners upgrading from a three-bedroom apartment</li><li>Families frequently hosting relatives and guests</li><li>Buyers seeking additional privacy and living space</li></ul>
+    <p>A four-bedroom residence can be particularly useful when grandparents, parents and children live together.</p>
+    <p>However, a larger property also brings additional responsibilities, including furnishing expenses, higher maintenance commitments and potentially greater financing requirements.</p>
+    <p>Buyers can explore <Link to="/4bhk-flats">4 BHK flats and luxury apartments</Link> to compare different residential configurations before making their decision.</p>
+    <figure className="blog-hero"><img src="/images/blogs/luxury-3bhk-4bhk-family-apartments-noida.webp" alt="Three generations of an Indian family relaxing in a spacious apartment living room." width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Illustrative image.</figcaption></figure>
+    <h2>2 BHK vs 3 BHK vs 4 BHK – How Much Should You Spend?</h2>
+    <p>One of the most common questions among new homebuyers is whether they should purchase a smaller apartment within their current budget or increase their budget to accommodate an additional bedroom.</p>
+    <p>When comparing flats for sale in Noida, Greater Noida and Ghaziabad, buyers should calculate the complete cost of ownership.</p>
+    <p>A property’s advertised selling price may exclude several expenses that become relevant during the purchasing process.</p>
+    <h3>Additional Expenses to Consider Before Buying a Flat</h3>
+    <div className="blog-table-wrap"><table className="blog-table"><tbody><tr><th>Expense</th><th>What Homebuyers Should Check</th></tr><tr><td>Basic selling price</td><td>Quoted apartment cost</td></tr><tr><td>Parking charges</td><td>Included or separately payable</td></tr><tr><td>Club membership</td><td>Applicable membership fees</td></tr><tr><td>Maintenance charges</td><td>Monthly or annual expenses</td></tr><tr><td>Floor preference charges</td><td>Additional floor-related charges</td></tr><tr><td>Registration expenses</td><td>Applicable stamp duty and registration costs</td></tr><tr><td>Interior expenses</td><td>Furniture, wardrobes and modular kitchen</td></tr><tr><td>Home loan expenses</td><td>Interest and applicable processing charges</td></tr></tbody></table></div>
+    <p>Before shortlisting a larger apartment, consider how the additional financial commitment may affect your regular household expenses and savings.</p>
+    <p>A comfortable purchase budget should leave sufficient room for education, healthcare, household requirements and unexpected expenses.</p>
+    <h2>Where Should You Buy a Flat in Delhi NCR in 2027?</h2>
+    <p>Selecting the right residential location is equally important when deciding between different apartment configurations.</p>
+    <p>A well-connected apartment close to your workplace may offer greater everyday convenience than a larger property requiring several hours of commuting.</p>
+    <p>Here are five residential locations worth exploring.</p>
+    <figure className="blog-hero"><img src="/images/blogs/noida-greater-noida-yamuna-expressway-residential-locations.webp" alt="Illustrative aerial view of residential towers, green belts and expressways across Delhi NCR." width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Illustrative image.</figcaption></figure>
+    <h3>1. Noida – For Working Professionals and Established Urban Living</h3>
+    <p>Noida is an important residential destination for professionals working across the city’s commercial and IT corridors.</p>
+    <p>Homebuyers searching for 2 BHK, 3 BHK and 4 BHK flats in Noida can compare established residential sectors and developing neighbourhoods according to their preferred lifestyle.</p>
+    <p>Some locations buyers can research include Sector 150, Sector 137, Sector 144, Sector 128, Sector 119 and the Noida Expressway corridor.</p>
+    <p>Factors such as metro accessibility, nearby educational institutions, employment centres and social infrastructure should influence the final location selection.</p>
+    <p>Explore <Link to="/residential-projects-in-noida">residential projects in Noida</Link> to compare available housing options.</p>
+    <h3>2. Greater Noida – For Spacious Residential Living</h3>
+    <p>Greater Noida attracts homebuyers interested in planned residential neighbourhoods, educational institutions and relatively spacious apartment configurations.</p>
+    <p>Families searching for 3 BHK flats in Greater Noida may consider different sectors depending on their commuting requirements and possession preferences.</p>
+    <p>Residential locations worth researching include the Sigma, Omicron, Alpha and Zeta sectors, as well as the area around Pari Chowk.</p>
+    <p>Before purchasing a property, evaluate the distance to your workplace, schools, hospitals and public transport facilities.</p>
+    <p>Browse <Link to="/projects-in-greater-noida">projects in Greater Noida</Link> to explore different property options.</p>
+    <h3>3. Greater Noida West – For First-Time Homebuyers</h3>
+    <p>Greater Noida West, popularly known as Noida Extension, is frequently considered by homebuyers exploring residential townships and apartment communities.</p>
+    <p>Buyers searching for affordable 2 BHK flats in Noida Extension can compare completed properties, resale apartments and residential developments at different stages of construction.</p>
+    <p>Integrated townships such as Gaur City offer access to surrounding educational facilities, shopping destinations and recreational infrastructure.</p>
+    <p>Homebuyers can explore developments such as <Link to="/projects/gaur-city-7th-avenue">Gaur City 7th Avenue</Link> and <Link to="/projects/gaur-city-14th-avenue">Gaur City 14th Avenue</Link> to understand available apartment configurations.</p>
+    <h3>4. Yamuna Expressway – For Buyers Exploring Emerging Locations</h3>
+    <p>Yamuna Expressway has become an increasingly discussed residential corridor among buyers researching developments around the Noida International Airport region.</p>
+    <p>People searching for flats along Yamuna Expressway and residential apartments near Jewar Airport should examine the surrounding infrastructure carefully.</p>
+    <ul className="blog-list"><li>Connectivity to Greater Noida</li><li>Distance from existing employment centres</li><li>Availability of nearby schools and hospitals</li><li>Current public transport options</li><li>Project construction and possession timelines</li><li>Availability of everyday shopping facilities</li></ul>
+    <p>Buyers planning to purchase a 3 BHK apartment on Yamuna Expressway should evaluate whether the location meets their immediate residential requirements or longer-term housing plans.</p>
+    <h3>5. Ghaziabad – For Buyers Exploring Different Housing Budgets</h3>
+    <p>Ghaziabad offers residential neighbourhoods with a variety of apartment sizes and property configurations.</p>
+    <p>Homebuyers searching for 2 BHK flats in Ghaziabad or larger family apartments may consider locations such as Indirapuram, Raj Nagar Extension, Siddharth Vihar and the NH-9 corridor.</p>
+    <p>Road connectivity, daily commuting requirements and access to established social infrastructure should be considered when comparing these locations.</p>
+    <p>Explore <Link to="/projects-in-ghaziabad">residential projects in Ghaziabad</Link> to review different housing options.</p>
+    <h2>Ready-to-Move vs Under-Construction Flats – Which Is Better for New Buyers?</h2>
+    <p>After selecting an apartment configuration and location, buyers must decide whether to purchase a completed property or an under-construction apartment.</p>
+    <h3>Ready-to-Move Flats</h3>
+    <p>Buyers looking for ready-to-move flats in Greater Noida and Noida Extension may prefer properties they can physically inspect before completing the purchase.</p>
+    <p>A completed apartment allows buyers to evaluate:</p>
+    <ul className="blog-list"><li>Actual room dimensions</li><li>Natural lighting and ventilation</li><li>Construction condition</li><li>Surrounding residential occupancy</li><li>Maintenance standards</li><li>Parking facilities</li></ul>
+    <p>This option may suit families planning to move into their own homes relatively soon.</p>
+    <h3>Under-Construction Apartments</h3>
+    <p>Under-construction projects may offer different payment schedules and a wider selection of units during certain development stages.</p>
+    <p>However, buyers should evaluate construction progress, registered possession timelines, payment obligations and the possibility of delays.</p>
+    <p>People exploring <Link to="/new-launch-projects-in-noida">new launch projects in Noida</Link> should verify project registration and approved documentation before making a financial commitment.</p>
+    <h2>7 Things First-Time Homebuyers Should Check Before Buying a Flat</h2>
+    <figure className="blog-hero"><img src="/images/blogs/first-time-homebuyers-property-buying-checklist.webp" alt="First-time buyers reviewing floor plans with a property consultant." width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Illustrative image.</figcaption></figure>
+    <h3>1. Actual Carpet Area</h3>
+    <p>Compare the carpet area of shortlisted properties to understand how much usable space you are purchasing.</p>
+    <h3>2. Apartment Layout</h3>
+    <p>Check bedroom dimensions, kitchen placement, bathroom accessibility, balcony arrangements and storage facilities.</p>
+    <h3>3. Location and Connectivity</h3>
+    <p>Visit the property during regular office hours to understand traffic conditions and commuting convenience.</p>
+    <h3>4. Developer Background</h3>
+    <p>Research previously completed developments, construction quality, project delivery history and existing customer experiences.</p>
+    <h3>5. RERA Registration</h3>
+    <p>Verify applicable project registration details through the <a href="https://www.up-rera.in/" target="_blank" rel="noopener">UP-RERA official website</a>. Obtain independent legal assistance when reviewing property ownership and purchase documents.</p>
+    <h3>6. Maintenance and Additional Expenses</h3>
+    <p>Request a breakdown of recurring maintenance charges, security expenses, parking arrangements and membership fees.</p>
+    <h3>7. Future Family Requirements</h3>
+    <p>Consider how your family’s housing needs may change over the next five to ten years, particularly regarding children, elderly parents and professional commitments.</p>
+    <h2>Which Apartment Should You Buy Based on Your Requirements?</h2>
+    <div className="blog-table-wrap"><table className="blog-table"><tbody><tr><th>Your Requirement</th><th>Apartment Configuration to Explore</th></tr><tr><td>Buying your first home</td><td>2 BHK</td></tr><tr><td>Newly married couple</td><td>2 BHK</td></tr><tr><td>Family with one child</td><td>2 BHK or 3 BHK</td></tr><tr><td>Family with two children</td><td>3 BHK</td></tr><tr><td>Working from home</td><td>3 BHK or 4 BHK</td></tr><tr><td>Living with elderly parents</td><td>3 BHK or 4 BHK</td></tr><tr><td>Joint family</td><td>4 BHK or larger</td></tr><tr><td>Upgrading from an existing 3 BHK</td><td>4 BHK</td></tr><tr><td>Lower maintenance preference</td><td>2 BHK</td></tr></tbody></table></div>
+    <h2>Frequently Asked Questions</h2>
+    {BHK_GUIDE_FAQ.map(([q,a])=>(<details key={q} className="blog-faq"><summary>{q}</summary><p>{a}</p></details>))}
+    <h2>Final Thoughts</h2>
+    <p>Choosing between a 2 BHK, 3 BHK and 4 BHK apartment depends on your individual lifestyle, financial comfort and future housing requirements.</p>
+    <p>A two-bedroom apartment can provide a practical starting point for first-time buyers. A three-bedroom home offers flexibility for growing families, while a four-bedroom residence provides additional space for larger households.</p>
+    <p>If you are planning to buy a flat in Noida, Greater Noida, Yamuna Expressway or Ghaziabad in 2027, compare shortlisted properties personally, review the available floor plans and understand the complete purchase cost.</p>
+    <p>Explore <Link to="/residential-projects">residential projects in Delhi NCR</Link> to compare apartment configurations, locations, floor plans and available property information.</p>
+    <h3>Looking for a Home That Fits Your Requirements?</h3>
+    <p>Get assistance with property shortlisting, apartment configurations, current pricing and site visits.</p>
+    <p><a href="tel:+918799756026" target="_blank" rel="noopener">Call +91 87997 56026</a>     •     <a href="https://wa.me/918799756026" target="_blank" rel="noopener">WhatsApp</a>     •     <Link to="/">Gaur Project</Link></p>
+    <p><button type="button" className="btn" onClick={()=>openLeadPopup("gaur-city-7th-avenue","2 BHK vs 3 BHK vs 4 BHK guide enquiry")}>Request a Callback</button></p>
+    <p>Gaurproject.in is operated by an Authorized Channel Partner. Project details, prices, availability and images are for reference and should be independently verified before purchase.</p>
+  </>);
+}
 
 function NewYearBlog() {
   return (<>
@@ -114,7 +285,7 @@ export default function BlogPost() {
       },
       {
         "@type": "FAQPage",
-        mainEntity: (post.slug==='new-year-new-home-2027-buying-guide-noida' ? NEW_YEAR_FAQ : FAQ).map(([q, a]) => ({
+        mainEntity: (post.slug==='2-bhk-vs-3-bhk-vs-4-bhk-flats' ? BHK_GUIDE_FAQ : post.slug==='new-year-new-home-2027-buying-guide-noida' ? NEW_YEAR_FAQ : FAQ).map(([q, a]) => ({
           "@type": "Question",
           name: q,
           acceptedAnswer: { "@type": "Answer", text: a },
@@ -158,7 +329,7 @@ export default function BlogPost() {
           <figcaption>Artistic impression — representative render, may differ from the actual project.</figcaption>
         </figure>
 
-        {post.slug === "new-year-new-home-2027-buying-guide-noida" ? <NewYearBlog /> : (<>
+        {post.slug === "2-bhk-vs-3-bhk-vs-4-bhk-flats" ? <BhkGuideBlog /> : post.slug === "new-year-new-home-2027-buying-guide-noida" ? <NewYearBlog /> : (<>}
         <p>
           Sector 150 has become a closely watched residential location along the Noida–Greater Noida
           Expressway. Its green surroundings, sports-led planning and access to established employment
@@ -452,7 +623,7 @@ export default function BlogPost() {
       </article>
 
       <section className="block" aria-label="Enquire about this blog">
-        <EnquiryForm defaultProject={post.projectSlug} heading={post.slug==="new-year-new-home-2027-buying-guide-noida" ? "Enquire — New Year, New Home 2027" : "Enquire about Gaurs Sector 150 Noida"} />
+        <EnquiryForm defaultProject={post.projectSlug} heading={post.slug==="2-bhk-vs-3-bhk-vs-4-bhk-flats" ? "Enquire — 2 BHK vs 3 BHK vs 4 BHK Guide" : post.slug==="new-year-new-home-2027-buying-guide-noida" ? "Enquire — New Year, New Home 2027" : "Enquire about Gaurs Sector 150 Noida"} />
       </section>
     </div>
   );
