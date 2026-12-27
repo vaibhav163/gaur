@@ -85,9 +85,9 @@ export const LANDINGS = [
     slug: "2bhk-flats",
     label: "2 BHK Flats",
     h1: "2 BHK Flats by Gaurs Group",
-    title: "2 BHK Flats — Gaurs Group Projects",
+    title: "2 BHK Flats in Noida, Greater Noida & Ghaziabad | Gaur Project",
     description:
-      "Gaurs Group 2 BHK flats across Greater Noida West and Ghaziabad — Gaur City 7th Avenue, Gaur City 14th Avenue and Gaur Aero Heights, with status and RERA details. Call +91 87997 56026.",
+      "Explore Gaurs Group projects across Noida, Greater Noida and Ghaziabad. Compare 2 BHK apartment floor plans, prices, amenities and availability.",
     filter: (p) => bhksOf(p).has(2),
     intro: (list) => {
       const byBucket = {};
