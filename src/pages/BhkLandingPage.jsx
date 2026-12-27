@@ -178,7 +178,7 @@ export default function BhkLandingPage({ def, list }) {
 
   return (
     <div className="bhk-page">
-      <Seo title={def.title} description={def.description} path={def.slug} jsonLd={jsonLd} />
+      <Seo title={def.title} description={def.description} path={def.slug} image={def.image} jsonLd={jsonLd} />
 
       <section className="bhk-hero">
         <div className="bhk-hero-text">
