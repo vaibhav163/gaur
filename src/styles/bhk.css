@@ -64,7 +64,20 @@ body:has(.bhk-page) .nav-toggle{color:#22301f;border-color:#cfc4a4}
 .bhk-chip.on{background:var(--green2);color:#fff;border-color:var(--green2)}
 .bhk-sort{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--green);margin-left:auto}
 .bhk-sort select{padding:9px 12px;border:1.5px solid #d8c795;border-radius:8px;background:#fff;font:inherit}
-.bhk-proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:26px;margin-top:32px}
+/* Project Directory: compact, 3 cards in one line on desktop */
+.bhk-proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.bhk-proj-grid .bhk-card-photo.tall img{height:210px}
+.bhk-proj-grid .bhk-card-body{padding:18px 20px 20px;gap:7px}
+.bhk-proj-grid .bhk-card-body h3{font-size:1.45rem;line-height:1.2}
+.bhk-proj-grid .bhk-card-body p{font-size:.98rem}
+.bhk-proj-grid .bhk-meta{font-size:.88rem!important}
+.bhk-proj-grid .bhk-card-foot{padding-top:14px;gap:10px}
+.bhk-proj-grid .bhk-price{font-size:1.22rem}
+.bhk-proj-grid .bhk-btn.small{padding:9px 16px;font-size:.95rem}
+.bhk-proj-grid .bhk-badge{top:12px;left:12px;padding:4px 12px;font-size:.9rem}
+.bhk-proj-grid .bhk-badge.launch{left:auto;right:12px}
+@media(max-width:1024px){.bhk-proj-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.bhk-proj-grid{grid-template-columns:1fr}.bhk-proj-grid .bhk-card-photo.tall img{height:220px}}
 .bhk-badge{position:absolute;top:16px;left:16px;background:#fff;color:var(--green);font-weight:800;padding:6px 16px;border-radius:8px}
 .bhk-badge.launch{left:auto;right:16px;background:var(--green2);color:#fff}
 .bhk-loc{display:flex;align-items:center;gap:8px}
