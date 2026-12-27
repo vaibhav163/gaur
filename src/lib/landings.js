@@ -84,7 +84,7 @@ export const LANDINGS = [
   {
     slug: "2bhk-flats",
     label: "2 BHK Flats",
-    h1: "2 BHK Flats by Gaurs Group",
+    h1: "2 BHK Flats",
     title: "2 BHK Flats in Noida, Greater Noida & Ghaziabad | Gaur Project",
     description:
       "Explore Gaurs Group projects across Noida, Greater Noida and Ghaziabad. Compare 2 BHK apartment floor plans, prices, amenities and availability.",
@@ -114,7 +114,7 @@ export const LANDINGS = [
   {
     slug: "3bhk-flats",
     label: "3 BHK Flats",
-    h1: "3 BHK Flats by Gaurs Group",
+    h1: "3 BHK Flats",
     title: "3 BHK Flats — Gaurs Group Projects",
     description:
       "Gaurs Group 3 BHK flats and villas across Noida, Greater Noida West, Yamuna Expressway and Ghaziabad, with status and RERA details. Call +91 87997 56026.",
@@ -144,7 +144,7 @@ export const LANDINGS = [
   {
     slug: "4bhk-flats",
     label: "4 BHK Flats",
-    h1: "4 BHK Flats by Gaurs Group",
+    h1: "4 BHK Flats",
     title: "4 BHK Flats — Gaurs Group Projects",
     description:
       "Gaurs Group 4 BHK flats, residences and villas across Noida, Greater Noida, Greater Noida West, Yamuna Expressway and Ghaziabad, with status and RERA details. Call +91 87997 56026.",
@@ -174,7 +174,7 @@ export const LANDINGS = [
   {
     slug: "5bhk-flats",
     label: "5 BHK Flats",
-    h1: "5 BHK Flats by Gaurs Group",
+    h1: "5 BHK Flats",
     title: "5 BHK Flats — Gaurs Group Projects",
     description:
       "Gaurs Group 5 BHK flats, duplexes and villas across Noida, Greater Noida West and Yamuna Expressway, with status and RERA details. Call +91 87997 56026.",

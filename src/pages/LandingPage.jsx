@@ -8,6 +8,7 @@ import { PROJECTS, waLink } from "../data/projects.js";
 import { LANDINGS, landingProjects } from "../lib/landings.js";
 import { track } from "../lib/tracking.js";
 import NotFound from "./NotFound.jsx";
+import BhkLandingPage from "./BhkLandingPage.jsx";
 
 // SEO landing page (new launches by corridor, BHK searches, residential
 // / commercial collections). The project list and the intro copy are
@@ -22,6 +23,7 @@ export default function LandingPage({ slug }) {
     if (def) track("page_view", { view: "landing", slug });
   }, [def, slug]);
   if (!def) return <NotFound />;
+  if (/^[2-5]bhk-flats$/.test(slug)) return <BhkLandingPage def={def} list={list} />;
 
   const shown = list.length ? list : suggestions;
   const jsonLd = {

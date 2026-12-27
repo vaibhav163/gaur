@@ -4,6 +4,7 @@ import App from "./App.jsx";
 import "./styles/style.css";
 import "./styles/home.css";
 import "./styles/theme-pages.css";
+import "./styles/bhk.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
