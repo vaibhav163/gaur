@@ -88,6 +88,7 @@ export const LANDINGS = [
     title: "2 BHK Flats in Noida, Greater Noida & Ghaziabad | Gaur Project",
     description:
       "Explore Gaurs Group projects across Noida, Greater Noida and Ghaziabad. Compare 2 BHK apartment floor plans, prices, amenities and availability.",
+    image: "/images/projects/gaur-city-14th-avenue/card.webp",
     filter: (p) => bhksOf(p).has(2),
     intro: (list) => {
       const byBucket = {};
