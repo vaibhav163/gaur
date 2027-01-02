@@ -102,7 +102,7 @@ export default function Home() {
         "@type": "RealEstateAgent",
         "@id": SITE.url + "/#business",
         name: SITE.name,
-        description: "   for Gaurs Group (Gaursons India) projects across Noida, Greater Noida and Ghaziabad.",
+        description: "Gaurs Group (Gaursons India) projects across Noida, Greater Noida and Ghaziabad — price lists, site visits and booking assistance.",
         url: SITE.url + "/",
         logo: SITE.url + SITE.logo,
         telephone: "+91-8799756026",
@@ -131,7 +131,7 @@ export default function Home() {
         <img className="gh-hero-bg" src="/images/home-new/bg-hero.webp" alt="" fetchPriority="high" decoding="sync" />
         <div className="gh-wrap gh-hero-grid">
           <div className="gh-hero-copy">
-            <p className="gh-kicker">Gaurs Group Projects —   </p>
+            <p className="gh-kicker">Gaurs Group Projects</p>
             <h1>Premium Homes in <em>Noida &amp; Greater Noida</em></h1>
             <p className="gh-hero-sub">
               Explore 2, 3 &amp; 4 BHK apartments, luxury residences, integrated townships and commercial

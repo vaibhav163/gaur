@@ -2,7 +2,7 @@
 // form keys and tracking IDs. Everything else reads from here.
 export const SITE = {
   url: "https://www.gaurproject.in",
-  name: "Gaurs Group Projects — ",
+  name: "Gaurs Group Projects",
   builder: "Gaurs Group",
   phoneDisplay: "+91 87997 56026",
   phoneIntl: "918799756026",

@@ -19,9 +19,9 @@ export const LANDINGS = [
     slug: "new-launch-projects-in-greater-noida",
     label: "New Launch Projects in Greater Noida",
     h1: "Gaurs New Launch Projects in Greater Noida",
-    title: "Gaurs New Launch Projects in Greater Noida — Latest Gaurs Launches",
+    title: "New Gaurs Group Launch Projects in Greater Noida",
     description:
-      "New Gaurs Group launches in Greater Noida — ongoing Gaurs projects with UP RERA registrations dated 2025 or later, with configurations and RERA details. Call +91 87997 56026.",
+      "New Gaurs Group launches in Greater Noida with configurations and UP RERA registrations dated 2025 or later. Call +91 87997 56026.",
     filter: (p) => p.city === "greater-noida" && isNewLaunch(p),
     intro: (list) => [
       "Gaurs Group currently has " +
@@ -42,7 +42,7 @@ export const LANDINGS = [
     h1: "Gaurs New Launch Projects in Noida",
     title: "Gaurs New Launch Projects in Noida — Latest Gaurs Launches",
     description:
-      "New Gaurs Group launches in Noida — Gaurs Sector 150 Noida, an upcoming 3, 4 & 5 BHK residential project near the Noida-Greater Noida Expressway. RERA: Coming Soon. Call +91 87997 56026.",
+      "New Gaurs Group launches in Noida — Gaurs Sector 150 Noida, upcoming 3, 4 & 5 BHK homes. RERA: Coming Soon. Call +91 87997 56026.",
     filter: (p) => p.city === "noida" && isNewLaunch(p),
     intro: (list) =>
       list.length
@@ -66,9 +66,9 @@ export const LANDINGS = [
     slug: "new-launch-projects-in-yamuna-expressway",
     label: "New Launch Projects in Yamuna Expressway",
     h1: "Gaurs New Launch Projects in Yamuna Expressway",
-    title: "Gaurs New Launch Projects on Yamuna Expressway — Latest Gaurs Launches",
+    title: "New Gaurs Launches on Yamuna Expressway, Greater Noida",
     description:
-      "New Gaurs Group launches on the Yamuna Expressway — ongoing Gaurs projects near Gaur Yamuna City and Sector 22D with UP RERA registrations dated 2025 or later. Call +91 87997 56026.",
+      "New Gaurs Group launches on the Yamuna Expressway near Gaur Yamuna City and Sector 22D, with RERA details. Call +91 87997 56026.",
     filter: (p) => locationBucket(p) === "Yamuna Expressway" && isNewLaunch(p),
     intro: (list) => [
       "The Yamuna Expressway corridor is where Gaurs Group's newest launches sit: " +
@@ -116,7 +116,7 @@ export const LANDINGS = [
     slug: "3bhk-flats",
     label: "3 BHK Flats",
     h1: "3 BHK Flats",
-    title: "3 BHK Flats — Gaurs Group Projects",
+    title: "3 BHK Flats — Gaurs Projects, Prices & Floor Plans",
     description:
       "Gaurs Group 3 BHK flats and villas across Noida, Greater Noida West, Yamuna Expressway and Ghaziabad, with status and RERA details. Call +91 87997 56026.",
     filter: (p) => bhksOf(p).has(3),
@@ -146,9 +146,9 @@ export const LANDINGS = [
     slug: "4bhk-flats",
     label: "4 BHK Flats",
     h1: "4 BHK Flats",
-    title: "4 BHK Flats — Gaurs Group Projects",
+    title: "4 BHK Flats — Gaurs Projects, Prices & Floor Plans",
     description:
-      "Gaurs Group 4 BHK flats, residences and villas across Noida, Greater Noida, Greater Noida West, Yamuna Expressway and Ghaziabad, with status and RERA details. Call +91 87997 56026.",
+      "Gaurs Group 4 BHK flats and villas across Noida, Greater Noida, Yamuna Expressway and Ghaziabad, with RERA details. Call +91 87997 56026.",
     filter: (p) => bhksOf(p).has(4),
     intro: (list) => {
       const byBucket = {};
@@ -176,7 +176,7 @@ export const LANDINGS = [
     slug: "5bhk-flats",
     label: "5 BHK Flats",
     h1: "5 BHK Flats",
-    title: "5 BHK Flats — Gaurs Group Projects",
+    title: "5 BHK Flats — Gaurs Projects, Prices & Floor Plans",
     description:
       "Gaurs Group 5 BHK flats, duplexes and villas across Noida, Greater Noida West and Yamuna Expressway, with status and RERA details. Call +91 87997 56026.",
     filter: (p) => bhksOf(p).has(5),
@@ -206,9 +206,9 @@ export const LANDINGS = [
     slug: "residential-projects-in-noida",
     label: "Residential Projects in Noida",
     h1: "Residential Projects in Noida",
-    title: "Residential Projects in Noida — Gaurs Group ",
+    title: "Gaurs Residential Projects in Noida — Prices & Details",
     description:
-      "Gaurs Group residential projects in Noida — Gaur Grandeur (Sector-119) and the upcoming Gaurs Sector 150 Noida, with status and project details. Call +91 87997 56026 for availability and prices.",
+      "Gaurs Group residential projects in Noida — Gaur Grandeur (Sector-119) and upcoming Gaurs Sector 150 Noida. Call +91 87997 56026.",
     filter: (p) => locationBucket(p) === "Noida" && typeGroupsOf(p).includes("Residential"),
     intro: (list) => [
       "Gaurs Group has " +
@@ -226,9 +226,9 @@ export const LANDINGS = [
     slug: "residential-projects",
     label: "Residential Projects",
     h1: "Residential Projects by Gaurs Group",
-    title: "Gaurs Residential Projects — Flats & Homes in Noida, Greater Noida & Ghaziabad",
+    title: "Residential Projects by Gaurs — Flats, Villas & Homes",
     description:
-      "Gaurs Group residential projects across Noida, Greater Noida, Greater Noida West, Yamuna Expressway and Ghaziabad — flats, villas and township homes with status and RERA details. Call +91 87997 56026.",
+      "Gaurs Group residential projects across Noida, Greater Noida, Yamuna Expressway and Ghaziabad, with RERA details. Call +91 87997 56026.",
     filter: (p) => typeGroupsOf(p).includes("Residential"),
     intro: (list) => {
       const byBucket = {};
@@ -254,9 +254,9 @@ export const LANDINGS = [
     slug: "commercial-projects",
     label: "Commercial Projects",
     h1: "Commercial Projects by Gaurs Group",
-    title: "Gaurs Commercial Projects — Shops, Offices, Malls & Retail Spaces",
+    title: "Gaurs Commercial Projects — Shops, Offices & Malls",
     description:
-      "Gaurs Group commercial projects across Greater Noida West, Yamuna Expressway and Ghaziabad — retail shops, high-street markets, office spaces and malls with RERA details. Call +91 87997 56026.",
+      "Gaurs Group commercial projects in Greater Noida West, Yamuna Expressway and Ghaziabad — shops, offices and malls. Call +91 87997 56026.",
     filter: (p) => typeGroupsOf(p).includes("Commercial"),
     intro: (list) => {
       const byBucket = {};

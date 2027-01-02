@@ -18,16 +18,13 @@ export default function CityPage({ citySlug }) {
   }, [city, meta]);
   if (!meta) return <NotFound />;
 
-  const title = "Gaurs Projects in " + meta.name + " — Gaurs Group ";
+  const title = "Gaurs Group Projects in " + meta.name + " — Prices & Details";
   const description =
     "Explore " +
     list.length +
     " Gaurs Group projects in " +
     meta.name +
-    ": " +
-    list.slice(0, 4).map((p) => p.name).join(", ") +
-    (list.length > 4 ? " and more" : "") +
-    ". Prices, floor plans, galleries and RERA details. Call +91 87997 56026.";
+    " with prices, floor plans, galleries and RERA details. Call +91 87997 56026.";
 
   const jsonLd = {
     "@context": "https://schema.org",

@@ -212,7 +212,7 @@ function BhkGuideBlog() {
     <p>Get assistance with property shortlisting, apartment configurations, current pricing and site visits.</p>
     <p><a href="tel:+918799756026" target="_blank" rel="noopener">Call +91 87997 56026</a>     •     <a href="https://wa.me/918799756026" target="_blank" rel="noopener">WhatsApp</a>     •     <Link to="/">Gaur Project</Link></p>
     <p><button type="button" className="btn" onClick={()=>openLeadPopup("gaur-city-7th-avenue","2 BHK vs 3 BHK vs 4 BHK guide enquiry")}>Request a Callback</button></p>
-    <p>Gaurproject.in is operated by an Authorized Channel Partner. Project details, prices, availability and images are for reference and should be independently verified before purchase.</p>
+    <p>Gaurproject.in is not the official Gaurs Group website. Project details, prices, availability and images are for reference and should be independently verified before purchase.</p>
   </>);
 }
 
@@ -244,7 +244,7 @@ function NewYearBlog() {
     <figure className="blog-hero"><img src="/images/blogs/new-year-new-home-2027-locations.webp" alt="Residential towers and expressway connectivity around Noida and Greater Noida — illustrative image" width="738" height="415" loading="lazy" decoding="async" /><figcaption>Illustrative image — locations and connectivity vary by project.</figcaption></figure>
     <h2>How to compare six builders on the same terms</h2>
     <p>Pick two locations and give each sales team the same brief. Ask for one flat within your budget and one alternative with a different layout. Ask what would change in the total price and move-in date if you chose the second option.</p>
-    <p>Our six property enquiry websites cover <a href="https://www.eldecogrp.com/" target="_blank" rel="noopener">Eldeco</a>, <a href="https://www.acegroupsales.com/" target="_blank" rel="noopener">ACE Group</a>, <a href="https://www.arihantprojectsales.com/" target="_blank" rel="noopener">Arihant</a>, <a href="https://www.atsproject.in/" target="_blank" rel="noopener">ATS Projects</a>, <Link to="/projects">Gaur</Link> and <a href="https://www.godrejprojectsales.com/" target="_blank" rel="noopener">Godrej Properties</a>. Look for homes matching your chosen areas and ask which units are currently available. The selection varies by builder and location. We are an   , not the official builder website.</p>
+    <p>Our six property enquiry websites cover <a href="https://www.eldecogrp.com/" target="_blank" rel="noopener">Eldeco</a>, <a href="https://www.acegroupsales.com/" target="_blank" rel="noopener">ACE Group</a>, <a href="https://www.arihantprojectsales.com/" target="_blank" rel="noopener">Arihant</a>, <a href="https://www.atsproject.in/" target="_blank" rel="noopener">ATS Projects</a>, <Link to="/projects">Gaur</Link> and <a href="https://www.godrejprojectsales.com/" target="_blank" rel="noopener">Godrej Properties</a>. Look for homes matching your chosen areas and ask which units are currently available. The selection varies by builder and location. We are not the official builder website.</p>
     <figure className="blog-hero"><img src="/images/blogs/new-year-new-home-2027-planning.webp" alt="Couple comparing a floor plan and budget before a site visit — illustrative image" width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Illustrative image.</figcaption></figure>
     <h2>Which offer actually costs less?</h2>
     <p>Suppose one apartment is advertised at ₹1.50 crore. The cost sheet adds ₹8 lakh for items that a second apartment already includes in its ₹1.55 crore quote. Compare the same items and the second home comes out ₹3 lakh cheaper.</p>
@@ -280,8 +280,8 @@ export default function BlogPost() {
         datePublished: post.date,
         dateModified: post.date,
         mainEntityOfPage: SITE.url + "/blogs/" + post.slug,
-        author: { "@type": "Organization", name: "Gaurs Projects —   " },
-        publisher: { "@type": "Organization", name: "Gaurs Projects —   " },
+        author: { "@type": "Organization", name: "Gaurs Projects" },
+        publisher: { "@type": "Organization", name: "Gaurs Projects" },
       },
       {
         "@type": "FAQPage",

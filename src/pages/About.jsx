@@ -42,7 +42,7 @@ export default function About() {
             <ul className="about-points">
               <li>
                 <span>
-                  <b>This website</b> is operated by an  of Gaurs Group — it is not
+                  <b>This website</b> is operated independently — it is not
                   the official Gaurs Group website. Your enquiry comes to us, and we arrange site visits,
                   price lists and booking assistance.
                 </span>

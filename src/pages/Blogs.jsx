@@ -25,7 +25,7 @@ export default function Blogs() {
   return (
     <div className="wrap">
       <Seo
-        title="Blogs — Gaurs Group Project Updates & Guides"
+        title="Gaurs Group Blogs — Project Updates & Buying Guides"
         description="Project updates, launch news and home-buying guides for Gaurs Group projects in Noida, Greater Noida and Ghaziabad. Call +91 87997 56026."
         path="blogs"
         jsonLd={jsonLd}

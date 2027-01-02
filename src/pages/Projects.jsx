@@ -155,13 +155,11 @@ export default function Projects() {
   return (
     <div className="wrap">
       <Seo
-        title={"All Gaurs Group Projects (" + PROJECTS.length + ") — Noida, Greater Noida & Ghaziabad"}
+        title="All Gaurs Projects — Noida, Greater Noida & Ghaziabad"
         description={
           "Browse all " +
           PROJECTS.length +
-          " Gaurs Group projects with prices, floor plans, galleries and RERA details across " +
-          CITIES.length +
-          " cities. Filter by location, status, type or configuration, or call +91 87997 56026."
+          " Gaurs Group projects across Noida, Greater Noida and Ghaziabad with prices, galleries and RERA details. Call +91 87997 56026."
         }
         path="projects"
         jsonLd={jsonLd}

@@ -453,7 +453,7 @@ export default function BhkLandingPage({ def, list }) {
           {errors.consent && <span className="bhk-err">{errors.consent}</span>}
           <button className="bhk-btn submit" type="submit" disabled={sending}>{sending ? "Sending…" : "Request Callback →"}</button>
         </form>
-        <p className="bhk-disclaimer">Gaur Project is an Authorized Channel Partner. Prices and availability are subject to confirmation.</p>
+        <p className="bhk-disclaimer">Gaur Project is not the official Gaurs Group website. Prices and availability are subject to confirmation.</p>
       </section>
     </div>
   );

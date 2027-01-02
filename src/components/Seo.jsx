@@ -48,23 +48,23 @@ export default function Seo({ title, description, path = "", image, jsonLd }) {
 // The per-page SEO values for the main (non-project) pages.
 export const PAGE_SEO = {
   home: {
-    t: "Gaurs Group Projects in Noida, Greater Noida & Ghaziabad | ",
-    d: "Explore 50 Gaurs Group projects — Gaur NYC Residences, Gaur Alaris, Gaur Chrysalis, Legacy by Gaurs, Aspire Leisure Park, Gaur City and more across Noida, Greater Noida and Ghaziabad. Call +91 87997 56026.",
+    t: "Gaurs Projects in Noida, Greater Noida & Ghaziabad",
+    d: "Explore 50 Gaurs Group projects across Noida, Greater Noida and Ghaziabad — prices, galleries and RERA details. Call +91 87997 56026.",
   },
   projects: {
-    t: "All Gaurs Group Projects — Noida, Greater Noida & Ghaziabad",
-    d: "Browse all 50 Gaurs Group (Gaursons India) projects: residences, integrated townships, commercial spaces and retail across Noida, Greater Noida and Ghaziabad. Prices, galleries and RERA details. Call +91 87997 56026.",
+    t: "All Gaurs Projects — Noida, Greater Noida & Ghaziabad",
+    d: "Browse all 50 Gaurs Group projects across Noida, Greater Noida and Ghaziabad with prices, galleries and RERA details. Call +91 87997 56026.",
   },
   about: {
-    t: "About Gaurs Group | Gaursons India ",
-    d: "Gaurs Group (Gaursons India, founded 1995) is a Ghaziabad-based developer that has delivered 75 projects and 75,000+ homes across Delhi NCR. Learn about the portfolio and this channel-partner website.",
+    t: "About Gaurs Group (Gaursons India) | Gaur Project",
+    d: "Gaurs Group (Gaursons India, founded 1995) has delivered 75 projects and 75,000+ homes across Delhi NCR. See the portfolio on this website.",
   },
   contact: {
     t: "Enquire — Gaurs Group Projects | Call +91 87997 56026",
-    d: "Enquire about any Gaurs Group project: price lists, availability, site visits and booking assistance from the  desk. Call or WhatsApp +91 87997 56026.",
+    d: "Enquire about any Gaurs Group project: price lists, availability, site visits and booking assistance from our desk. Call or WhatsApp +91 87997 56026.",
   },
   notfound: {
-    t: "Page Not Found (404) | Gaurs Projects — ",
+    t: "Page Not Found (404) | Gaurs Projects",
     d: "The page you requested could not be found. Browse all Gaurs Group projects in Noida, Greater Noida and Ghaziabad instead.",
   },
 };

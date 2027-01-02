@@ -21,7 +21,7 @@ export const BLOGS = [
     title: "Planning to Buy a Home in 2027? Explore the Most Promising Residential Locations in Noida and Beyond",
     metaTitle: "New Year, New Home 2027 — Buying Guide for Noida & Beyond",
     description:
-      "Planning to buy a home in 2027? Compare promising residential locations in Noida, Greater Noida, Greater Noida West and Yamuna Expressway, and learn how to compare builders, cost sheets and RERA details.",
+      "Planning to buy a home in 2027? Compare locations in Noida, Greater Noida and Yamuna Expressway, builders, cost sheets and RERA details.",
     date: "2026-12-22",
     dateLabel: "22 December 2026",
     category: "Home Buying Guide",
@@ -36,7 +36,7 @@ export const BLOGS = [
     title: "Gaurs Sector 150 Noida: Upcoming Luxury Project and Launch Updates",
     metaTitle: "Gaurs Sector 150 Noida — Upcoming Project & Launch Updates",
     description:
-      "Gaurs Sector 150 Noida is an upcoming 3, 4 & 5 BHK residential project near the Noida–Greater Noida Expressway. Price on Request, RERA: Coming Soon. Read what is confirmed and what to verify.",
+      "Gaurs Sector 150 Noida — upcoming 3, 4 & 5 BHK project near Noida–Greater Noida Expressway. Price on Request, RERA: Coming Soon.",
     date: "2026-12-12",
     dateLabel: "12 December 2026",
     category: "Upcoming Residential Projects",
